@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相続税法 直前演習｜理論の柱＋事例</title>
+<style>
+  :root{
+    --washi:#F3F0E7; --washi-deep:#ECE7DA;
+    --sumi:#1C1A16; --sumi-soft:#3A372F;
+    --ai:#22404F; --ai-light:#3C6076;
+    --shu:#A8412F; --muted:#8C8475;
+    --line:#D7D1C2; --card:#FBF9F3; --ans:#F1EFE4;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--washi);color:var(--sumi);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP",sans-serif;
+    line-height:1.85;font-feature-settings:"palt" 1;letter-spacing:.01em;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:28px 20px 96px;}
+
+  /* ---- ヘッダ ---- */
+  header{padding:8px 0 0;border-bottom:1px solid var(--line);margin-bottom:0;}
+  .eyebrow{font-size:12px;letter-spacing:.34em;color:var(--ai);margin:0 0 10px;font-weight:600;}
+  h1{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+    font-weight:600;font-size:29px;line-height:1.3;margin:0 0 4px;letter-spacing:.04em;
+  }
+  h1 .sub{display:block;font-size:14px;color:var(--muted);letter-spacing:.1em;margin-top:8px;font-weight:400;}
+  .count{margin-top:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .count .n{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:38px;line-height:1;color:var(--shu);font-weight:600;}
+  .count .label{font-size:13px;color:var(--sumi-soft);}
+  .count .date{font-size:12px;color:var(--muted);margin-left:auto;}
+
+  /* ---- タブ ---- */
+  .tabs{display:flex;gap:0;margin-top:22px;}
+  .tabs button{
+    appearance:none;border:none;background:transparent;cursor:pointer;font:inherit;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:16px;font-weight:600;
+    padding:11px 20px;color:var(--muted);border-bottom:2px solid transparent;
+    letter-spacing:.06em;transition:color .15s,border-color .15s;margin-bottom:-1px;
+  }
+  .tabs button[aria-selected="true"]{color:var(--sumi);border-bottom-color:var(--shu);}
+  .tabs button:hover{color:var(--sumi-soft);}
+
+  /* ---- 操作バー ---- */
+  .controls{
+    position:sticky;top:0;z-index:20;background:var(--washi);
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+    padding:12px 0;margin:18px 0 8px;border-bottom:1px solid var(--line);
+  }
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--card);}
+  .seg button{
+    appearance:none;border:none;background:transparent;cursor:pointer;font:inherit;font-size:13px;
+    padding:7px 13px;color:var(--sumi-soft);border-right:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .seg button:last-child{border-right:none;}
+  .seg button[aria-pressed="true"]{background:var(--ai);color:#fff;}
+  .ctrl-btn{
+    appearance:none;cursor:pointer;font:inherit;font-size:13px;padding:7px 14px;
+    border:1px solid var(--line);background:var(--card);color:var(--sumi-soft);
+    border-radius:2px;transition:background .15s,border-color .15s;
+  }
+  .ctrl-btn:hover{border-color:var(--ai-light);}
+  .ctrl-btn.print{margin-left:auto;}
+  .hint{font-size:12px;color:var(--muted);margin:14px 0 24px;line-height:1.7;}
+  .hint b{color:var(--sumi-soft);font-weight:600;}
+
+  /* ---- 理論：ランク見出し ---- */
+  .rank-head{display:flex;align-items:center;gap:12px;margin:30px 0 14px;}
+  .rank-badge{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;letter-spacing:.18em;padding:3px 11px;border-radius:2px;color:#fff;font-weight:600;}
+  .rank-A{background:var(--shu);} .rank-B{background:var(--ai);} .rank-C{background:var(--muted);}
+  .rank-head .rank-note{font-size:12.5px;color:var(--muted);}
+
+  /* ---- 理論：カード ---- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px 18px 6px;margin:0 0 14px;}
+  .card-top{display:flex;align-items:baseline;gap:10px;margin-bottom:2px;}
+  .card-id{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;color:var(--ai);font-weight:600;min-width:30px;}
+  .card-title{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:18px;font-weight:600;margin:0;letter-spacing:.02em;line-height:1.45;}
+  .card-art{font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin:1px 0 12px 40px;}
+  .card-art .kaisei{color:var(--shu);margin-left:8px;font-weight:600;}
+  .pillar{display:flex;gap:10px;padding:7px 0;border-top:1px dotted var(--line);}
+  .pillar:first-of-type{border-top:none;}
+  .p-label{flex:0 0 auto;font-size:11px;color:#fff;background:var(--ai-light);border-radius:2px;padding:2px 8px;height:fit-content;margin-top:5px;letter-spacing:.02em;white-space:nowrap;}
+  .p-body{flex:1;font-size:14.5px;}
+
+  /* ---- 墨消し穴埋め ---- */
+  .blank{display:inline;position:relative;cursor:pointer;border:none;font:inherit;background:transparent;padding:0 2px;color:inherit;border-radius:2px;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent;}
+  .blank .ink{background:var(--sumi);color:transparent;border-radius:1px;box-shadow:0 0 0 1px var(--sumi);user-select:none;transition:opacity .25s;}
+  .blank[aria-pressed="true"] .ink{background:transparent;color:var(--shu);box-shadow:none;font-weight:600;}
+  .blank:focus-visible{outline:2px solid var(--ai-light);outline-offset:2px;}
+
+  /* ---- 事例：カード ---- */
+  .case-top{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .case-id{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;color:#fff;background:var(--ai);padding:2px 10px;border-radius:2px;font-weight:600;letter-spacing:.06em;}
+  .case-id.kaisei{background:var(--shu);}
+  .case-theme{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;font-weight:600;margin:0;letter-spacing:.02em;}
+  .case-tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:1px 8px;border-radius:2px;}
+  .setrei{font-size:14.5px;margin:0 0 12px;}
+  .setrei b{font-weight:600;}
+  .toi{font-size:14.5px;font-weight:600;color:var(--ai);border-left:3px solid var(--ai-light);padding:2px 0 2px 12px;margin:0 0 12px;}
+  .reveal-btn{appearance:none;cursor:pointer;font:inherit;font-size:13px;background:var(--ai);color:#fff;border:none;padding:8px 16px;border-radius:2px;letter-spacing:.04em;transition:background .15s;}
+  .reveal-btn:hover{background:var(--ai-light);}
+  .reveal-btn:focus-visible{outline:2px solid var(--shu);outline-offset:2px;}
+  .answer{margin-top:14px;padding:0 16px;background:var(--ans);border:1px solid var(--line);border-radius:2px;max-height:0;overflow:hidden;border-width:0;transition:max-height .3s ease, padding .3s ease;}
+  .answer.open{max-height:1600px;padding:14px 16px;border-width:1px;}
+  .answer h4{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;letter-spacing:.12em;color:var(--shu);margin:0 0 10px;font-weight:600;}
+  .ans-row{display:flex;gap:10px;padding:6px 0;border-top:1px dotted var(--line);font-size:14px;}
+  .ans-row:first-of-type{border-top:none;}
+  .ans-label{flex:0 0 88px;font-size:11.5px;color:#fff;background:var(--ai-light);border-radius:2px;padding:2px 8px;height:fit-content;margin-top:4px;text-align:center;letter-spacing:.02em;}
+  .ans-label.kekka{background:var(--shu);}
+  .ans-body{flex:1;}
+  .ans-body em{font-style:normal;color:var(--shu);font-weight:600;}
+  .ans-body code{font-family:inherit;background:var(--washi-deep);padding:0 4px;border-radius:2px;font-size:13.5px;}
+
+  .view[hidden]{display:none;}
+  footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7;}
+
+  @media (max-width:480px){
+    .wrap{padding:20px 14px 80px;}
+    h1{font-size:24px;}
+    .tabs button{padding:11px 14px;font-size:15px;}
+    .p-label{flex-basis:100%;margin-bottom:2px;}
+    .pillar{flex-wrap:wrap;}
+    .ans-label{flex-basis:100%;margin-bottom:2px;text-align:left;}
+    .ans-row{flex-wrap:wrap;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  @media print{
+    body{background:#fff;color:#000;font-size:10.5pt;line-height:1.55;}
+    .controls,.hint,.print,.reveal-btn,.tabs,footer .noprint{display:none!important;}
+    .wrap{max-width:none;padding:0;}
+    #view-riron,#view-jirei{display:block!important;}
+    #view-jirei{margin-top:24px;border-top:2px solid #000;padding-top:16px;}
+    .card{border:1px solid #bbb;break-inside:avoid;background:#fff;}
+    .blank .ink{background:transparent!important;color:#000!important;box-shadow:none!important;font-weight:700;text-decoration:underline;}
+    .answer{max-height:none!important;padding:12px!important;border-width:1px!important;background:#fff;}
+    .rank-badge,.p-label,.card-id,.case-id,.ans-label,.case-tag,.card-art .kaisei{color:#000!important;background:transparent!important;border:1px solid #000;}
+    .ans-body em,.answer h4,.toi,.count .n{color:#000;}
+    header{border-color:#000;}
+    .print-title{display:block!important;font-weight:700;margin:0 0 10px;font-size:13pt;}
+  }
+  .print-title{display:none;}
+
+  .focus{margin:16px 0 2px;padding:10px 14px;background:var(--washi-deep);border-left:3px solid var(--shu);border-radius:2px;font-size:13.5px;color:var(--sumi-soft);}
+  .focus b{color:var(--shu);font-weight:600;}
+  .focus .rng{color:var(--ai);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">第76回 税理士試験・相続税法　<span id="setlabel"></span></p>
+    <h1>直前演習 — 理論の柱＋事例
+      <span class="sub">柱で言える状態をつくり、事例で引き出す。墨／解答はタップで開く。</span>
+    </h1>
+    <div class="count">
+      <span class="n" id="days">–</span>
+      <span class="label">日（試験当日まで）</span>
+      <span class="date" id="examdate"></span>
+    </div>
+    <div class="focus" id="focus"></div>
+    <nav class="tabs" role="tablist" aria-label="演習の切り替え">
+      <button id="tab-riron" role="tab" aria-selected="true" data-view="riron">理論の柱</button>
+      <button id="tab-jirei" role="tab" aria-selected="false" data-view="jirei">事例演習</button>
+    </nav>
+  </header>
+
+  <section class="view" id="view-riron" role="tabpanel" aria-labelledby="tab-riron">
+    <p class="print-title">Ⅰ. 理論の柱（穴埋め）</p>
+    <div class="controls" role="toolbar" aria-label="表示の切り替え">
+      <div class="seg" role="group" aria-label="ランクで絞り込み">
+        <button data-rank="all" aria-pressed="true">すべて</button>
+        <button data-rank="A" aria-pressed="false">A 最優先</button>
+        <button data-rank="B" aria-pressed="false">B 重要</button>
+        <button data-rank="C" aria-pressed="false">C 補強</button>
+      </div>
+      <button class="ctrl-btn" id="scopeTheory" aria-pressed="false">全範囲を表示</button>
+      <button class="ctrl-btn" id="revealAll" aria-pressed="false">答えを全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">墨で塗った部分が暗記キーワード。タップ／クリックで開閉。<b>柱ラベル（みなす取得／原則…）を見て中身を言えるか</b>をチェック。既定は<b>本日の範囲</b>のみ表示。</p>
+    <main id="riron-list"></main>
+  </section>
+
+  <section class="view" id="view-jirei" role="tabpanel" aria-labelledby="tab-jirei" hidden>
+    <p class="print-title">Ⅱ. 事例演習</p>
+    <div class="controls" role="toolbar" aria-label="操作">
+      <button class="ctrl-btn" id="scopeCase" aria-pressed="false">全範囲を表示</button>
+      <button class="ctrl-btn" id="openAll" aria-pressed="false">解答を全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">設例だけ見て「どの規定の・どの柱か」を声に出してから解答を開く。<b>論点特定→適用規定→あてはめ→結論</b>の順を体に入れる。<span style="color:var(--shu);">赤い番号</span>＝改正論点がらみ。</p>
+    <main id="jirei-list"></main>
+  </section>
+
+  <footer>
+    <p>本試験ではこの柱を法令用語で文章化します。語尾（みなす／できる／しなければならない）と限定句、数値を崩さないこと。改正論点（朱書き）は計算でも問われるので、手で数値を通すと理論も固まります。</p>
+    <p style="margin-top:8px;color:#b0a895;">※ 令和8年4月3日現在施行の法令ベース。本日の範囲は日付で自動的に1つずつ進みます。全部を見たいときは「全範囲を表示」。</p>
+  </footer>
+</div>
+
+<script>
+/* ===== 全問データ ===== */
+var DATA_ALL=[{"id": "A-1", "rank": "A", "title": "生命保険金等のみなし取得", "art": "相法3①一・12①五", "kaisei": false, "pillars": [{"l": "みなす取得", "seg": [{"t": "被相続人の"}, {"b": "死亡"}, {"t": "により取得した生命保険金等のうち、被相続人が負担した"}, {"b": "保険料"}, {"t": "に対応する部分を、相続又は遺贈により取得したものとみなす。"}]}, {"l": "取得者区分", "seg": [{"t": "受取人が"}, {"b": "相続人"}, {"t": "→相続により取得とみなす／"}, {"b": "相続人以外"}, {"t": "→遺贈により取得とみなす。"}]}, {"l": "金額", "seg": [{"t": "保険金額 ×（被相続人負担保険料 ÷ 払込保険料"}, {"b": "総額"}, {"t": "）"}]}, {"l": "非課税", "seg": [{"b": "500万円"}, {"t": " × "}, {"b": "法定相続人の数"}, {"t": " を、相続人が取得した保険金の比であん分。"}]}]}, {"id": "A-2", "rank": "A", "title": "退職手当金等のみなし取得", "art": "相法3①二・12①六", "kaisei": false, "pillars": [{"l": "みなす取得", "seg": [{"t": "被相続人に支給されるべきであった退職手当金等で、死亡後"}, {"b": "3年"}, {"t": "以内に支給が確定したものを、相続又は遺贈により取得したものとみなす。"}]}, {"l": "取得者区分", "seg": [{"t": "相続人→相続／相続人以外→遺贈（生命保険金と"}, {"b": "同じ構造"}, {"t": "）。"}]}, {"l": "非課税", "seg": [{"t": "500万円 × 法定相続人の数（生命保険金とは"}, {"b": "別枠"}, {"t": "）。"}]}]}, {"id": "A-3", "rank": "A", "title": "生前贈与加算", "art": "相法19", "kaisei": true, "pillars": [{"l": "原則", "seg": [{"t": "相続・遺贈で財産を取得した者が、相続開始前"}, {"b": "7年"}, {"t": "以内に被相続人から"}, {"b": "暦年課税"}, {"t": "で受けた贈与財産を、"}, {"b": "贈与時"}, {"t": "の価額で課税価格に加算。"}]}, {"l": "緩和", "seg": [{"t": "相続開始前"}, {"b": "3年超〜7年"}, {"t": "以内の贈与は、合計額から"}, {"b": "100万円"}, {"t": "を控除した残額を加算。"}]}, {"l": "除外", "seg": [{"t": "贈与税の"}, {"b": "配偶者控除"}, {"t": "額、住宅取得等資金・教育資金・結婚子育て資金の"}, {"b": "非課税"}, {"t": "相当額は加算しない。"}]}, {"l": "控除", "seg": [{"t": "加算財産に課された"}, {"b": "暦年課税分の贈与税額"}, {"t": "を相続税額から控除。"}]}, {"l": "経過", "seg": [{"t": "完全な7年加算は令和"}, {"b": "13年1月"}, {"t": "以後の相続から。"}]}]}, {"id": "A-4", "rank": "A", "title": "相続時精算課税", "art": "相法21の9〜21の16", "kaisei": true, "pillars": [{"l": "選択", "seg": [{"t": "贈与者＝贈与年1/1で"}, {"b": "60歳"}, {"t": "以上、受贈者＝同日"}, {"b": "18歳"}, {"t": "以上の直系卑属である推定相続人又は孫。"}, {"b": "相続時精算課税選択届出書"}, {"t": "を贈与税の申告期限までに提出。"}, {"b": "撤回不可"}, {"t": "。"}]}, {"l": "贈与税計算", "seg": [{"t": "基礎控除"}, {"b": "110万円"}, {"t": "（特定贈与者ごとにあん分）→特別控除"}, {"b": "2,500万円"}, {"t": "→税率"}, {"b": "20%"}, {"t": "。"}]}, {"l": "相続時精算", "seg": [{"t": "適用財産を"}, {"b": "基礎控除後の残額"}, {"t": "で課税価格に加算。納付済贈与税額を控除し、控除しきれない額は"}, {"b": "還付"}, {"t": "。"}]}]}, {"id": "A-5", "rank": "A", "title": "債務控除", "art": "相法13・14", "kaisei": false, "pillars": [{"l": "控除債務", "seg": [{"t": "被相続人の債務で"}, {"b": "確実"}, {"t": "と認められるもの＋"}, {"b": "葬式費用"}, {"t": "。"}]}, {"l": "控除権者", "seg": [{"b": "無制限"}, {"t": "納税義務者と"}, {"b": "制限"}, {"t": "納税義務者で控除範囲が異なる。"}]}, {"l": "控除不可", "seg": [{"b": "非課税財産"}, {"t": "（墓地等）に係る債務は控除できない。"}]}, {"l": "確実性", "seg": [{"t": "現に存し、かつ"}, {"b": "確実"}, {"t": "と認められるもの（相法14①）。"}]}]}, {"id": "A-6", "rank": "A", "title": "配偶者に対する相続税額の軽減", "art": "相法19の2", "kaisei": false, "pillars": [{"l": "軽減額", "seg": [{"t": "相続税の総額 ×〔min（配偶者の"}, {"b": "法定相続分相当額"}, {"t": " or "}, {"b": "1億6,000万円"}, {"t": "，配偶者の実際取得課税価格）÷ 課税価格合計〕"}]}, {"l": "未分割", "seg": [{"t": "原則"}, {"b": "不適用"}, {"t": "。申告期限後"}, {"b": "3年"}, {"t": "以内の分割見込書で救済。"}]}, {"l": "要件", "seg": [{"t": "適用には"}, {"b": "申告書"}, {"t": "の提出が必要。"}]}]}, {"id": "B-7", "rank": "B", "title": "相続税額の加算（2割加算）", "art": "相法18", "kaisei": false, "pillars": [{"l": "対象", "seg": [{"t": "被相続人の"}, {"b": "一親等の血族"}, {"t": "及び"}, {"b": "配偶者"}, {"t": "以外の者。"}]}, {"l": "加算額", "seg": [{"t": "算出相続税額の"}, {"b": "20%"}, {"t": "相当額を加算。"}]}, {"l": "注意", "seg": [{"t": "代襲相続人となった"}, {"b": "孫"}, {"t": "は対象外。代襲でない"}, {"b": "孫養子"}, {"t": "は加算対象。"}]}]}, {"id": "B-8", "rank": "B", "title": "贈与税の課税価格・配偶者控除", "art": "相法21の5・21の6", "kaisei": false, "pillars": [{"l": "基礎控除", "seg": [{"t": "その年中に贈与で取得した財産の合計から"}, {"b": "110万円"}, {"t": "を控除。"}]}, {"l": "配偶者控除", "seg": [{"t": "婚姻期間"}, {"b": "20年"}, {"t": "以上、居住用不動産又は取得資金につき"}, {"b": "2,000万円"}, {"t": "控除。同一配偶者から"}, {"b": "一生に一度"}, {"t": "。"}]}]}, {"id": "B-9", "rank": "B", "title": "未分割遺産に対する課税", "art": "相法55", "kaisei": false, "pillars": [{"l": "原則", "seg": [{"t": "各共同相続人が"}, {"b": "法定相続分"}, {"t": "（代襲相続分）に従って取得したものとして課税価格を計算。"}]}, {"l": "事後", "seg": [{"t": "分割確定で税額が異なれば"}, {"b": "修正申告"}, {"t": "又は"}, {"b": "更正の請求"}, {"t": "。"}]}]}, {"id": "B-10", "rank": "B", "title": "申告（期限内・届出書・開示請求）", "art": "相法27・21の9②・49", "kaisei": false, "pillars": [{"l": "期限内", "seg": [{"t": "相続開始を知った日の翌日から"}, {"b": "10か月"}, {"t": "以内（贈与税は翌年"}, {"b": "2/1〜3/15"}, {"t": "）。"}]}, {"l": "届出書", "seg": [{"b": "相続時精算課税選択届出書"}, {"t": "は贈与税の申告期限までに提出（相法21の9②）。"}]}, {"l": "開示請求", "seg": [{"t": "他の共同相続人等が受けた生前贈与・精算課税贈与の課税価格の"}, {"b": "開示"}, {"t": "を請求できる（相法49）。"}]}]}, {"id": "C-11", "rank": "C", "title": "連帯納付義務", "art": "相法34", "kaisei": false, "pillars": [{"l": "内容", "seg": [{"t": "同一の被相続人から相続・遺贈を受けた者は相互に"}, {"b": "連帯納付"}, {"t": "の責。限度＝受けた利益の価額。"}]}]}, {"id": "C-12", "rank": "C", "title": "小規模宅地等の特例", "art": "措法69の4", "kaisei": false, "pillars": [{"l": "特定居住用", "seg": [{"b": "330㎡"}, {"t": "まで"}, {"b": "80%"}, {"t": "減。"}]}, {"l": "特定事業用", "seg": [{"b": "400㎡"}, {"t": "まで80%減。"}]}, {"l": "貸付事業用", "seg": [{"b": "200㎡"}, {"t": "まで"}, {"b": "50%"}, {"t": "減。"}]}]}, {"id": "C-13", "rank": "C", "title": "未成年者・障害者・相次相続控除", "art": "相法19の3・19の4・20", "kaisei": false, "pillars": [{"l": "未成年者", "seg": [{"t": "（"}, {"b": "18歳"}, {"t": "−相続開始時年齢）×"}, {"b": "10万円"}]}, {"l": "障害者", "seg": [{"t": "（85歳−年齢）× 10万円（特別障害者"}, {"b": "20万円"}, {"t": "）"}]}, {"l": "相次相続", "seg": [{"t": "前回相続から"}, {"b": "10年"}, {"t": "以内に次の相続。"}]}]}];
+var CASES_ALL=[{"id": "事例1", "kaisei": false, "theme": "生命保険金と非課税枠", "tag": "相法3①一・12①五・15②", "setrei": "被相続人甲の死亡により、生命保険金（保険料は全額甲が負担）が次のとおり支払われた。受取人＝<b>配偶者A 3,000万円</b>、<b>長男B（相続を放棄）1,000万円</b>、<b>孫C（相続人ではない）1,000万円</b>。法定相続人は配偶者A・長男B・長女Dの3人。", "toi": "各人の課税価格に算入される保険金額は、それぞれいくらか。", "ans": [{"l": "論点", "b": "みなし取得の取得者区分と、非課税が「相続人」限定である点。"}, {"l": "適用規定", "b": "全額甲負担のため全額が<em>みなし財産</em>（相法3①一）。受取人が相続人→相続、相続人以外→遺贈とみなす。非課税は<code>500万円×法定相続人の数</code>（相法12①五）。"}, {"l": "あてはめ", "b": "非課税枠＝<code>500万×3＝1,500万</code>（放棄者Bも数に算入：相法15②）。非課税は<em>相続人が取得した</em>保険金のみ。<em>放棄したB・相続人でないCは適用なし</em>。"}, {"l": "結論", "kekka": true, "b": "A＝3,000−1,500＝<code>1,500万</code>／B＝<code>1,000万（全額）</code>／C＝<code>1,000万（全額）</code>。B・Cは2割加算も別途検討。"}]}, {"id": "事例2", "kaisei": true, "theme": "生前贈与加算（7年）と贈与税額控除", "tag": "相法19", "setrei": "被相続人乙が令和13年6月に死亡。相続により財産を取得した長男Eは、乙から暦年課税で次の贈与を受けていた。<b>相続開始前2年以内に各年200万円（計400万円）</b>、<b>相続開始前5年目に150万円</b>。", "toi": "Eの相続税の課税価格に加算される生前贈与の額はいくらか。", "ans": [{"l": "論点", "b": "7年以内加算と、3年超7年以内贈与の100万円控除（改正）。"}, {"l": "適用規定", "b": "相続開始前<em>7年</em>以内の暦年贈与を贈与時の価額で加算（相法19）。うち<em>3年超〜7年以内</em>分は合計から<em>100万円</em>控除した残額を加算。"}, {"l": "あてはめ", "b": "3年以内分＝400万（全額）。3年超7年以内分＝150万→<code>150−100＝50万</code>。"}, {"l": "結論", "kekka": true, "b": "加算額＝<code>400＋50＝450万</code>。加算財産に課された暦年課税分の贈与税額は相続税額から控除。"}]}, {"id": "事例3", "kaisei": true, "theme": "相続時精算課税の110万円基礎控除", "tag": "相法21の9〜21の16", "setrei": "受贈者Fは、特定贈与者である父丙からの贈与について<b>相続時精算課税を選択済み</b>。令和6年中、Fは父丙から<b>200万円</b>の贈与を受けた（他に贈与なし）。", "toi": "(1) 令和6年分の贈与税の申告は必要か。 (2) 将来、父丙の相続時に課税価格へ加算される額はいくらか。", "ans": [{"l": "論点", "b": "精算課税の110万円基礎控除（改正）と、加算は「基礎控除後の残額」のみである点。"}, {"l": "適用規定", "b": "精算課税適用者は暦年課税とは別に<em>110万円</em>の基礎控除。控除後が<em>0円超</em>なら申告必要。相続時は基礎控除後の残額を加算（相法21の15）。"}, {"l": "あてはめ", "b": "<code>200−110＝90万＞0</code>。"}, {"l": "結論", "kekka": true, "b": "(1) <em>申告必要</em>。 (2) 加算額＝<code>90万</code>（110万部分は加算されない＝改正の核心）。"}]}, {"id": "事例4", "kaisei": false, "theme": "配偶者の税額軽減と未分割", "tag": "相法19の2・55", "setrei": "被相続人丁の相続人は配偶者G・子Hの2人。<b>申告期限までに遺産分割が成立していない</b>。Gは配偶者の税額軽減の適用を受けたい。", "toi": "申告期限の時点で配偶者の税額軽減は適用できるか。適用するための手当ては。", "ans": [{"l": "論点", "b": "未分割財産は軽減の対象外である点と、その救済手続。"}, {"l": "適用規定", "b": "未分割は各相続人が<em>法定相続分</em>で取得したものとして計算（相法55）。配偶者軽減は未分割財産に<em>適用できない</em>（相法19の2）。"}, {"l": "あてはめ", "b": "申告期限時点では分割未確定→軽減不適用で申告・納付。"}, {"l": "結論", "kekka": true, "b": "申告書に<em>「申告期限後3年以内の分割見込書」</em>を添付。分割確定後、その日の翌日から<code>4か月以内</code>に更正の請求で軽減適用。"}]}, {"id": "事例5", "kaisei": false, "theme": "相続税額の加算（2割加算）", "tag": "相法18", "setrei": "被相続人戊から財産を取得したのは次の者。<b>長男（健在）</b>、<b>孫養子I（代襲相続人ではない）</b>、<b>亡次男の子J（代襲相続人）</b>、<b>戊の兄K</b>。", "toi": "2割加算の対象となるのは誰か。", "ans": [{"l": "論点", "b": "一親等の血族・配偶者以外という対象範囲と、孫養子の例外。"}, {"l": "適用規定", "b": "被相続人の<em>一親等の血族及び配偶者以外</em>の者は算出相続税額の<em>20%</em>を加算（相法18）。代襲相続人の孫は一親等の血族とみなされ対象外。代襲でない孫養子は対象。"}, {"l": "あてはめ", "b": "長男→対象外。J（代襲相続の孫）→対象外。I（代襲でない孫養子）→対象。K（兄弟姉妹＝二親等）→対象。"}, {"l": "結論", "kekka": true, "b": "2割加算の対象は<em>孫養子I・兄K</em>。"}]}, {"id": "事例6", "kaisei": false, "theme": "債務控除と納税義務者の範囲", "tag": "相法13・14", "setrei": "相続人は国内居住の<b>L（無制限納税義務者）</b>と<b>M（制限納税義務者）</b>。被相続人に係るものとして<b>銀行借入金</b>・<b>未払医療費</b>・<b>葬式費用</b>・<b>墓地購入の未払金</b>がある。", "toi": "L・Mそれぞれについて、控除できるものはどれか。", "ans": [{"l": "論点", "b": "確実な債務・葬式費用の控除、非課税財産に係る債務の不控除、納税義務者による範囲の差。"}, {"l": "適用規定", "b": "<em>確実</em>な被相続人の債務と<em>葬式費用</em>を控除（相法13①）。<em>非課税財産（墓地等）に係る債務</em>は控除不可。制限納税義務者は範囲が限定され<em>葬式費用は控除不可</em>。"}, {"l": "あてはめ", "b": "借入金・未払医療費＝確実な債務。墓地未払金＝非課税財産に係る債務。"}, {"l": "結論", "kekka": true, "b": "L＝借入金・未払医療費・葬式費用を控除（墓地未払金は不可）。M＝国内財産に係る確実な債務に限り控除、<em>葬式費用・墓地未払金は不可</em>。"}]}, {"id": "事例7", "kaisei": false, "theme": "贈与税の申告内容の開示請求", "tag": "相法49", "setrei": "共同相続人N・O。Nは、Oが被相続人から生前に受けた贈与（暦年加算対象分・相続時精算課税分）の有無や額が分からず、自分の相続税の課税価格を確定できない。", "toi": "Nが採ることのできる手続は何か。", "ans": [{"l": "論点", "b": "他の共同相続人の生前贈与額を把握する制度。"}, {"l": "適用規定", "b": "相続税の期限内申告等のため、他の共同相続人等が被相続人から受けた贈与（加算対象・精算課税）に係る<em>課税価格の合計額の開示</em>を税務署長に請求できる（相法49）。"}, {"l": "あてはめ", "b": "Nは自己の申告に必要な範囲でOの贈与額の開示を請求。"}, {"l": "結論", "kekka": true, "b": "<em>開示請求</em>により把握し、生前贈与加算・精算課税の精算をして申告。"}]}, {"id": "事例8", "kaisei": true, "theme": "同一年・複数の特定贈与者と110万円のあん分", "tag": "相法21の11の2", "setrei": "受贈者Pは、いずれも相続時精算課税の特定贈与者である<b>父から300万円</b>、<b>母から200万円</b>を同一年中に贈与で受けた。", "toi": "各贈与に係る基礎控除額はそれぞれいくらか。", "ans": [{"l": "論点", "b": "110万円基礎控除を特定贈与者ごとにあん分する点（改正）。"}, {"l": "適用規定", "b": "精算課税の基礎控除<em>110万円</em>は、同一年に2人以上の特定贈与者がいる場合、<em>贈与額の比であん分</em>（相法21の11の2）。"}, {"l": "あてはめ", "b": "父＝<code>110×300/(300+200)＝66万</code>、母＝<code>110×200/500＝44万</code>。"}, {"l": "結論", "kekka": true, "b": "父＝<code>66万</code>、母＝<code>44万</code>。各々この控除後の額で精算課税の贈与税を計算。"}]}];
+var RANK_NOTE={A:"まず最初の2週間で完成させる帯。事例でも最頻出。",B:"Aが固まり次第。横断事例の構成要素になりやすい。",C:"余力があれば。柱と数値だけでも拾う。"};
+var RANK_LABEL={A:"甲 最優先",B:"乙 重要",C:"丙 補強"};
+
+/* ===== 巡回ロジック（Python版と一致） ===== */
+var N_THEORY=6, N_CASES=3;
+var EXAM=new Date(2026,7,5);           // 8/5
+var START=Date.UTC(2026,5,27)/86400000;// 6/27 を Day1
+function ordToday(){var n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);}
+function win(arr,off,n){var L=arr.length,o=[];for(var i=0;i<Math.min(n,L);i++)o.push(arr[(off+i)%L]);return o;}
+var ORD=ordToday();
+var tOff=((ORD%DATA_ALL.length)+DATA_ALL.length)%DATA_ALL.length;
+var cOff=((ORD%CASES_ALL.length)+CASES_ALL.length)%CASES_ALL.length;
+var DAY_IDX=Math.floor(ORD-START)+1;
+var CYCLE=Math.floor((ORD-START)/DATA_ALL.length)+1;
+var todayTheory=win(DATA_ALL,tOff,N_THEORY);
+var todayCases=win(CASES_ALL,cOff,N_CASES);
+
+/* ===== カウントダウン & ヘッダ ===== */
+(function(){
+  var today=new Date();today.setHours(0,0,0,0);
+  var diff=Math.round((EXAM-today)/86400000);
+  document.getElementById('days').textContent=diff>0?diff:0;
+  document.getElementById('examdate').textContent="2026年8月5日(水) 相続税法";
+  document.getElementById('setlabel').textContent=(DAY_IDX>0?("Day "+DAY_IDX+"・第"+CYCLE+"巡"):"");
+  var f=todayTheory[0];
+  document.getElementById('focus').innerHTML=
+    '本日の重点 → <b>'+f.title+'</b>（'+f.art+'）<br>'+
+    '<span class="rng">理論の範囲：'+todayTheory.map(function(p){return p.title;}).join('／')+'</span>';
+})();
+
+/* ===== 理論：描画 ===== */
+var scopeTheoryAll=false;
+var rironList=document.getElementById('riron-list');
+function theorySet(){return scopeTheoryAll?DATA_ALL:todayTheory;}
+function renderRiron(filter){
+  rironList.innerHTML="";
+  var src=theorySet();
+  var ranks=filter==="all"?["A","B","C"]:[filter];
+  ranks.forEach(function(r){
+    var items=src.filter(function(d){return d.rank===r;});
+    if(!items.length)return;
+    var head=document.createElement('div');head.className="rank-head";
+    head.innerHTML='<span class="rank-badge rank-'+r+'">'+RANK_LABEL[r]+'</span><span class="rank-note">'+RANK_NOTE[r]+'</span>';
+    rironList.appendChild(head);
+    items.forEach(function(d){rironList.appendChild(buildCard(d));});
+  });
+  syncRevealAll();
+}
+function buildCard(d){
+  var card=document.createElement('article');card.className="card";
+  var top=document.createElement('div');top.className="card-top";
+  top.innerHTML='<span class="card-id">'+d.id+'</span><h2 class="card-title">'+d.title+'</h2>';
+  card.appendChild(top);
+  var art=document.createElement('div');art.className="card-art";
+  art.innerHTML=d.art+(d.kaisei?'<span class="kaisei">改正論点</span>':'');
+  card.appendChild(art);
+  d.pillars.forEach(function(p){
+    var row=document.createElement('div');row.className="pillar";
+    var lab=document.createElement('span');lab.className="p-label";lab.textContent=p.l;
+    var body=document.createElement('div');body.className="p-body";
+    p.seg.forEach(function(s){
+      if(s.t!==undefined){body.appendChild(document.createTextNode(s.t));}
+      else{
+        var btn=document.createElement('button');btn.className="blank";btn.type="button";
+        btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','穴埋め。押して答えを表示');
+        var ink=document.createElement('span');ink.className="ink";ink.textContent=s.b;btn.appendChild(ink);
+        btn.addEventListener('click',function(){
+          btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='true'?'false':'true');
+          syncRevealAll();
+        });
+        body.appendChild(btn);
+      }
+    });
+    row.appendChild(lab);row.appendChild(body);card.appendChild(row);
+  });
+  return card;
+}
+var currentRank="all";
+var segBtns=document.querySelectorAll('.seg button');
+segBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    segBtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');currentRank=b.dataset.rank;renderRiron(currentRank);
+  });
+});
+var scopeTheoryBtn=document.getElementById('scopeTheory');
+scopeTheoryBtn.addEventListener('click',function(){
+  scopeTheoryAll=!scopeTheoryAll;
+  scopeTheoryBtn.setAttribute('aria-pressed',scopeTheoryAll?'true':'false');
+  scopeTheoryBtn.textContent=scopeTheoryAll?'本日の範囲に戻す':'全範囲を表示';
+  renderRiron(currentRank);
+});
+var revealBtn=document.getElementById('revealAll');
+revealBtn.addEventListener('click',function(){
+  var open=revealBtn.getAttribute('aria-pressed')==='true';var next=open?'false':'true';
+  revealBtn.setAttribute('aria-pressed',next);
+  document.querySelectorAll('#riron-list .blank').forEach(function(bl){bl.setAttribute('aria-pressed',next);});
+  revealBtn.textContent=next==='true'?'答えを隠す':'答えを全表示';
+});
+function syncRevealAll(){
+  var blanks=document.querySelectorAll('#riron-list .blank');if(!blanks.length)return;
+  var allOpen=Array.prototype.every.call(blanks,function(b){return b.getAttribute('aria-pressed')==='true';});
+  revealBtn.setAttribute('aria-pressed',allOpen?'true':'false');
+  revealBtn.textContent=allOpen?'答えを隠す':'答えを全表示';
+}
+
+/* ===== 事例：描画 ===== */
+var scopeCaseAll=false;
+var jireiList=document.getElementById('jirei-list');
+function caseSet(){return scopeCaseAll?CASES_ALL:todayCases;}
+function renderCases(){
+  jireiList.innerHTML="";
+  caseSet().forEach(function(c){
+    var card=document.createElement('article');card.className="card";
+    var top=document.createElement('div');top.className="case-top";
+    top.innerHTML='<span class="case-id'+(c.kaisei?' kaisei':'')+'">'+c.id+'</span><h3 class="case-theme">'+c.theme+'</h3><span class="case-tag">'+c.tag+'</span>';
+    card.appendChild(top);
+    var s=document.createElement('p');s.className="setrei";s.innerHTML=c.setrei;card.appendChild(s);
+    var t=document.createElement('p');t.className="toi";t.innerHTML="問　"+c.toi;card.appendChild(t);
+    var btn=document.createElement('button');btn.className="reveal-btn";btn.type="button";btn.textContent="解答の柱を開く";
+    var ans=document.createElement('div');ans.className="answer";
+    var inner='<h4>解答の柱</h4>';
+    c.ans.forEach(function(a){inner+='<div class="ans-row"><span class="ans-label'+(a.kekka?' kekka':'')+'">'+a.l+'</span><span class="ans-body">'+a.b+'</span></div>';});
+    ans.innerHTML=inner;
+    btn.addEventListener('click',function(){
+      var open=ans.classList.toggle('open');
+      btn.textContent=open?'解答を閉じる':'解答の柱を開く';syncOpenAll();
+    });
+    card.appendChild(btn);card.appendChild(ans);jireiList.appendChild(card);
+  });
+  syncOpenAll();
+}
+var scopeCaseBtn=document.getElementById('scopeCase');
+scopeCaseBtn.addEventListener('click',function(){
+  scopeCaseAll=!scopeCaseAll;
+  scopeCaseBtn.setAttribute('aria-pressed',scopeCaseAll?'true':'false');
+  scopeCaseBtn.textContent=scopeCaseAll?'本日の範囲に戻す':'全範囲を表示';
+  renderCases();
+});
+var openAllBtn=document.getElementById('openAll');
+openAllBtn.addEventListener('click',function(){
+  var open=openAllBtn.getAttribute('aria-pressed')==='true';var next=!open;
+  openAllBtn.setAttribute('aria-pressed',next?'true':'false');
+  openAllBtn.textContent=next?'解答を全て隠す':'解答を全表示';
+  document.querySelectorAll('#jirei-list .answer').forEach(function(a){a.classList.toggle('open',next);});
+  document.querySelectorAll('#jirei-list .reveal-btn').forEach(function(b){b.textContent=next?'解答を閉じる':'解答の柱を開く';});
+});
+function syncOpenAll(){
+  var ansList=document.querySelectorAll('#jirei-list .answer');if(!ansList.length)return;
+  var allOpen=Array.prototype.every.call(ansList,function(a){return a.classList.contains('open');});
+  openAllBtn.setAttribute('aria-pressed',allOpen?'true':'false');
+  openAllBtn.textContent=allOpen?'解答を全て隠す':'解答を全表示';
+}
+
+/* ===== タブ切替 ===== */
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(tb){
+  tb.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+    tb.setAttribute('aria-selected','true');
+    var v=tb.dataset.view;
+    document.getElementById('view-riron').hidden=(v!=='riron');
+    document.getElementById('view-jirei').hidden=(v!=='jirei');
+    window.scrollTo({top:0,behavior:'auto'});
+  });
+});
+
+renderRiron("all");
+renderCases();
+</script>
+</body>
+</html>

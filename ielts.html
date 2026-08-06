@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic 対策ドリル｜語彙の柱＋型＋演習</title>
+<style>
+  :root{
+    --washi:#F3F0E7; --washi-deep:#ECE7DA;
+    --sumi:#1C1A16; --sumi-soft:#3A372F;
+    --ai:#22404F; --ai-light:#3C6076;
+    --shu:#A8412F; --muted:#8C8475;
+    --line:#D7D1C2; --card:#FBF9F3; --ans:#F1EFE4;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--washi);color:var(--sumi);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP",sans-serif;
+    line-height:1.85;font-feature-settings:"palt" 1;letter-spacing:.01em;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:28px 20px 96px;}
+
+  /* ---- ヘッダ ---- */
+  header{padding:8px 0 0;border-bottom:1px solid var(--line);margin-bottom:0;}
+  .eyebrow{font-size:12px;letter-spacing:.34em;color:var(--ai);margin:0 0 10px;font-weight:600;}
+  h1{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+    font-weight:600;font-size:29px;line-height:1.3;margin:0 0 4px;letter-spacing:.04em;
+  }
+  h1 .sub{display:block;font-size:14px;color:var(--muted);letter-spacing:.1em;margin-top:8px;font-weight:400;}
+  .count{margin-top:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .count .n{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:38px;line-height:1;color:var(--shu);font-weight:600;}
+  .count .label{font-size:13px;color:var(--sumi-soft);}
+  .count .date{font-size:12px;color:var(--muted);margin-left:auto;}
+
+  /* ---- タブ ---- */
+  .tabs{display:flex;gap:0;margin-top:22px;overflow-x:auto;}
+  .tabs button{
+    appearance:none;border:none;background:transparent;cursor:pointer;font:inherit;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:16px;font-weight:600;
+    padding:11px 18px;color:var(--muted);border-bottom:2px solid transparent;
+    letter-spacing:.06em;transition:color .15s,border-color .15s;margin-bottom:-1px;white-space:nowrap;
+  }
+  .tabs button[aria-selected="true"]{color:var(--sumi);border-bottom-color:var(--shu);}
+  .tabs button:hover{color:var(--sumi-soft);}
+
+  /* ---- 操作バー ---- */
+  .controls{
+    position:sticky;top:0;z-index:20;background:var(--washi);
+    display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+    padding:12px 0;margin:18px 0 8px;border-bottom:1px solid var(--line);
+  }
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--card);}
+  .seg button{
+    appearance:none;border:none;background:transparent;cursor:pointer;font:inherit;font-size:13px;
+    padding:7px 13px;color:var(--sumi-soft);border-right:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .seg button:last-child{border-right:none;}
+  .seg button[aria-pressed="true"]{background:var(--ai);color:#fff;}
+  .ctrl-btn{
+    appearance:none;cursor:pointer;font:inherit;font-size:13px;padding:7px 14px;
+    border:1px solid var(--line);background:var(--card);color:var(--sumi-soft);
+    border-radius:2px;transition:background .15s,border-color .15s;
+  }
+  .ctrl-btn:hover{border-color:var(--ai-light);}
+  .ctrl-btn.print{margin-left:auto;}
+  .hint{font-size:12px;color:var(--muted);margin:14px 0 24px;line-height:1.7;}
+  .hint b{color:var(--sumi-soft);font-weight:600;}
+
+  /* ---- ランク見出し ---- */
+  .rank-head{display:flex;align-items:center;gap:12px;margin:30px 0 14px;}
+  .rank-badge{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;letter-spacing:.18em;padding:3px 11px;border-radius:2px;color:#fff;font-weight:600;}
+  .rank-A{background:var(--shu);} .rank-B{background:var(--ai);} .rank-C{background:var(--muted);}
+  .rank-head .rank-note{font-size:12.5px;color:var(--muted);}
+
+  /* ---- 穴埋めカード ---- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px 18px 6px;margin:0 0 14px;}
+  .card-top{display:flex;align-items:baseline;gap:10px;margin-bottom:2px;}
+  .card-id{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;color:var(--ai);font-weight:600;min-width:34px;}
+  .card-title{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:18px;font-weight:600;margin:0;letter-spacing:.02em;line-height:1.45;}
+  .card-art{font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin:1px 0 12px 44px;}
+  .card-art .hot{color:var(--shu);margin-left:8px;font-weight:600;}
+  .pillar{display:flex;gap:10px;padding:7px 0;border-top:1px dotted var(--line);}
+  .pillar:first-of-type{border-top:none;}
+  .p-label{flex:0 0 auto;font-size:11px;color:#fff;background:var(--ai-light);border-radius:2px;padding:2px 8px;height:fit-content;margin-top:5px;letter-spacing:.02em;white-space:nowrap;}
+  .p-body{flex:1;font-size:14.5px;}
+
+  /* ---- 墨消し穴埋め ---- */
+  .blank{display:inline;position:relative;cursor:pointer;border:none;font:inherit;background:transparent;padding:0 2px;color:inherit;border-radius:2px;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent;}
+  .blank .ink{background:var(--sumi);color:transparent;border-radius:1px;box-shadow:0 0 0 1px var(--sumi);user-select:none;transition:opacity .25s;}
+  .blank[aria-pressed="true"] .ink{background:transparent;color:var(--shu);box-shadow:none;font-weight:600;}
+  .blank:focus-visible{outline:2px solid var(--ai-light);outline-offset:2px;}
+
+  /* ---- 演習カード ---- */
+  .case-top{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .case-id{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;color:#fff;background:var(--ai);padding:2px 10px;border-radius:2px;font-weight:600;letter-spacing:.06em;}
+  .case-id.hot{background:var(--shu);}
+  .case-theme{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;font-weight:600;margin:0;letter-spacing:.02em;}
+  .case-tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:1px 8px;border-radius:2px;}
+  .setrei{font-size:14.5px;margin:0 0 12px;}
+  .setrei b{font-weight:600;}
+  .setrei .en{font-family:Georgia,"Times New Roman",serif;font-size:15px;}
+  .toi{font-size:14.5px;font-weight:600;color:var(--ai);border-left:3px solid var(--ai-light);padding:2px 0 2px 12px;margin:0 0 12px;}
+  .reveal-btn{appearance:none;cursor:pointer;font:inherit;font-size:13px;background:var(--ai);color:#fff;border:none;padding:8px 16px;border-radius:2px;letter-spacing:.04em;transition:background .15s;}
+  .reveal-btn:hover{background:var(--ai-light);}
+  .reveal-btn:focus-visible{outline:2px solid var(--shu);outline-offset:2px;}
+  .answer{margin-top:14px;padding:0 16px;background:var(--ans);border:1px solid var(--line);border-radius:2px;max-height:0;overflow:hidden;border-width:0;transition:max-height .3s ease, padding .3s ease;}
+  .answer.open{max-height:3000px;padding:14px 16px;border-width:1px;}
+  .answer h4{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:13px;letter-spacing:.12em;color:var(--shu);margin:0 0 10px;font-weight:600;}
+  .ans-row{display:flex;gap:10px;padding:6px 0;border-top:1px dotted var(--line);font-size:14px;}
+  .ans-row:first-of-type{border-top:none;}
+  .ans-label{flex:0 0 96px;font-size:11.5px;color:#fff;background:var(--ai-light);border-radius:2px;padding:2px 8px;height:fit-content;margin-top:4px;text-align:center;letter-spacing:.02em;}
+  .ans-label.kekka{background:var(--shu);}
+  .ans-body{flex:1;}
+  .ans-body em{font-style:normal;color:var(--shu);font-weight:600;}
+  .ans-body code{font-family:inherit;background:var(--washi-deep);padding:0 4px;border-radius:2px;font-size:13.5px;}
+  .ans-body .model{font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.75;display:block;margin-top:4px;}
+
+  /* ---- 図 ---- */
+  .fig table{border-collapse:collapse;margin:0 auto;font-size:13px;}
+  .fig th,.fig td{border:1px solid var(--line);padding:5px 12px;text-align:right;}
+  .fig th{background:var(--washi-deep);text-align:center;font-weight:600;}
+  .fig td:first-child,.fig th:first-child{text-align:left;}
+  .fig text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;}
+
+  .view[hidden]{display:none;}
+  footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.7;}
+
+  @media (max-width:480px){
+    .wrap{padding:20px 14px 80px;}
+    h1{font-size:24px;}
+    .tabs button{padding:11px 12px;font-size:14px;}
+    .p-label{flex-basis:100%;margin-bottom:2px;}
+    .pillar{flex-wrap:wrap;}
+    .ans-label{flex-basis:100%;margin-bottom:2px;text-align:left;}
+    .ans-row{flex-wrap:wrap;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+
+  @media print{
+    body{background:#fff;color:#000;font-size:10.5pt;line-height:1.55;}
+    .controls,.hint,.print,.reveal-btn,.tabs,footer .noprint{display:none!important;}
+    .wrap{max-width:none;padding:0;}
+    .card{border:1px solid #bbb;break-inside:avoid;background:#fff;}
+    .blank .ink{background:transparent!important;color:#000!important;box-shadow:none!important;font-weight:700;text-decoration:underline;}
+    .answer{max-height:none!important;padding:12px!important;border-width:1px!important;background:#fff;}
+    .rank-badge,.p-label,.card-id,.case-id,.ans-label,.case-tag,.card-art .hot{color:#000!important;background:transparent!important;border:1px solid #000;}
+    .ans-body em,.answer h4,.toi,.count .n{color:#000;}
+    header{border-color:#000;}
+    .print-title{display:block!important;font-weight:700;margin:0 0 10px;font-size:13pt;}
+  }
+  .print-title{display:none;}
+
+  .focus{margin:16px 0 2px;padding:10px 14px;background:var(--washi-deep);border-left:3px solid var(--shu);border-radius:2px;font-size:13.5px;color:var(--sumi-soft);}
+  .focus b{color:var(--shu);font-weight:600;}
+  .focus .rng{color:var(--ai);font-weight:600;}
+  .subhead{font-weight:700;color:var(--ai);margin:2px 0 8px;font-size:1.02rem;border-bottom:2px solid var(--line);padding-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">IELTS Academic ｜ 海外大学 正規進学　<span id="setlabel"></span></p>
+    <h1>IELTS 対策ドリル — 語彙の柱＋型＋演習
+      <span class="sub">型で言える状態をつくり、演習で引き出す。墨／解答はタップで開く。</span>
+    </h1>
+    <div class="count">
+      <span class="n" id="days">–</span>
+      <span class="label">日（目標受験日まで）</span>
+      <span class="date" id="examdate"></span>
+    </div>
+    <div class="focus" id="focus"></div>
+    <nav class="tabs" role="tablist" aria-label="演習の切り替え">
+      <button id="tab-vocab" role="tab" aria-selected="true" data-view="vocab">語彙の柱</button>
+      <button id="tab-write" role="tab" aria-selected="false" data-view="write">Writing</button>
+      <button id="tab-speak" role="tab" aria-selected="false" data-view="speak">Speaking</button>
+      <button id="tab-rl" role="tab" aria-selected="false" data-view="rl">Reading・Listening</button>
+      <button id="tab-check" role="tab" aria-selected="false" data-view="check">要注意チェック</button>
+    </nav>
+  </header>
+
+  <!-- 語彙 -->
+  <section class="view" id="view-vocab" role="tabpanel" aria-labelledby="tab-vocab">
+    <p class="print-title">Ⅰ. 語彙の柱（穴埋め）</p>
+    <div class="controls" role="toolbar" aria-label="表示の切り替え">
+      <div class="seg" role="group" aria-label="ランクで絞り込み">
+        <button data-rank="all" aria-pressed="true">すべて</button>
+        <button data-rank="A" aria-pressed="false">A 必修</button>
+        <button data-rank="B" aria-pressed="false">B 得点源</button>
+        <button data-rank="C" aria-pressed="false">C 上積み</button>
+      </div>
+      <button class="ctrl-btn" id="scopeVocab" aria-pressed="false">全範囲を表示</button>
+      <button class="ctrl-btn" id="revealAll" aria-pressed="false">答えを全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">墨で塗った部分が暗記対象。タップ／クリックで開閉。<b>左の日本語ラベルを見て、英語のかたまり（コロケーション）ごと口に出せるか</b>を試す。単語1語ではなく<b>「動詞＋名詞」「形容詞＋名詞」のセット</b>で覚えるのが Lexical Resource の点になる。既定は<b>本日の範囲</b>のみ表示。</p>
+    <main id="vocab-list"></main>
+  </section>
+
+  <!-- Writing -->
+  <section class="view" id="view-write" role="tabpanel" aria-labelledby="tab-write" hidden>
+    <p class="print-title">Ⅱ. Writing</p>
+    <p class="subhead">Task 1 演習（図つき）</p>
+    <div class="controls" role="toolbar" aria-label="操作">
+      <button class="ctrl-btn" id="scopeT1" aria-pressed="false">全範囲を表示</button>
+      <button class="ctrl-btn" id="openAllT1" aria-pressed="false">解答を全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">グラフ・表・プロセス図から150語以上を20分で書く訓練。<b>図だけ見て、まず Overview（全体の傾向2文）を口に出してから</b>解答を開く。細かい数字を全部並べるのは減点、<b>目立つ特徴＋比較</b>が採点対象。</p>
+    <main id="t1-list"></main>
+
+    <p class="subhead" style="margin-top:28px;">型の柱（穴埋め）</p>
+    <div class="controls" role="toolbar" aria-label="操作">
+      <button class="ctrl-btn" id="scopeWrite" aria-pressed="false">全範囲を表示</button>
+      <button class="ctrl-btn" id="revealAllW" aria-pressed="false">答えを全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">Task 2（250語以上・40分）とTask 1（150語以上・20分）の骨組み。<b>型を丸暗記するのではなく、型の「役割」を言えるように</b>する。上の演習と合わせて使う。</p>
+    <main id="write-list"></main>
+  </section>
+
+  <!-- Speaking -->
+  <section class="view" id="view-speak" role="tabpanel" aria-labelledby="tab-speak" hidden>
+    <p class="print-title">Ⅲ. Speaking</p>
+    <div class="controls" role="toolbar" aria-label="操作">
+      <button class="ctrl-btn" id="scopeSpeak" aria-pressed="false">全範囲を表示</button>
+      <button class="ctrl-btn" id="openAllS" aria-pressed="false">解答を全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">質問だけ見て、<b>スマホで録音しながら</b>時間いっぱい話してから解答を開く。Part 2 は<b>準備1分・話す1〜2分</b>を必ず計る。<span style="color:var(--shu);">赤い番号</span>＝最頻出。答えの「正しさ」ではなく<b>止まらずに理由と具体例を足せるか</b>が採点対象。</p>
+    <main id="speak-list"></main>
+  </section>
+
+  <!-- Reading / Listening -->
+  <section class="view" id="view-rl" role="tabpanel" aria-labelledby="tab-rl" hidden>
+    <p class="print-title">Ⅳ. Reading・Listening</p>
+    <div class="controls" role="toolbar" aria-label="操作">
+      <button class="ctrl-btn" id="scopeRL" aria-pressed="false">全範囲を表示</button>
+      <button class="ctrl-btn" id="openAllR" aria-pressed="false">解答を全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">設問形式ごとの「解き方の手順」を体に入れるためのカード。<b>設例を読んで自分の手順を声に出してから</b>解答を開く。Reading は60分で3パッセージ40問、<b>転記時間なし</b>。Listening は約30分40問。<span style="color:var(--shu);">赤い番号</span>＝失点しやすい形式。</p>
+    <main id="rl-list"></main>
+  </section>
+
+  <!-- 要注意チェック -->
+  <section class="view" id="view-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+    <p class="print-title">Ⅴ. 要注意チェック</p>
+    <div class="controls" role="toolbar" aria-label="操作">
+      <button class="ctrl-btn" id="revealAllC" aria-pressed="false">答えを全表示</button>
+      <button class="ctrl-btn print" onclick="window.print()">印刷</button>
+    </div>
+    <p class="hint">日本語話者がバンドを落としやすい論点と、試験制度の早見表。<b>日付で巡回せず、常に全部を表示</b>します。墨は「よくある誤り」ではなく<b>正しい形</b>。左のラベルを見て言えるか試してから墨をタップ。</p>
+    <main id="check-list"></main>
+  </section>
+
+  <footer>
+    <p>Writing と Speaking は「難しい単語を使う」のではなく、<b>言いたいことを正確な語法で外さずに書く／話す</b>ほうが点になります。Reading・Listening は語彙力がそのまま点に直結するので、語彙タブを毎日の土台に。</p>
+    <p style="margin-top:8px;color:#b0a895;">※ 目標受験日は<b>2027年8月7日（高3の夏）</b>で仮置きしています。出願は高3の秋〜冬（英国 UCAS は1月中旬が主な締切）なので、この時期にスコアを確定させ、足りなければ秋に再受験できる配置です。日付を変えるときはファイル内の <code>var EXAM</code> と <code>var START</code> を書き換えてください。本日の範囲は日付で自動的に1つずつ進みます。全部を見たいときは各タブの「全範囲を表示」。</p>
+    <p style="margin-top:8px;color:#b0a895;">※ 必要スコア・受け入れ条件（IELTS Academic か UKVI か、各セクションの最低点、有効期限の起算）は<b>大学・コースごとに必ず公式ページで確認</b>してください。本ドリル内の数値は一般的な目安です。</p>
+  </footer>
+</div>
+
+<script>
+/* ===== 語彙の柱 ===== */
+var VOCAB_ALL=[
+{id:"V-1",rank:"A",title:"教育 Education",art:"Writing Task 2 最頻出／Speaking Part 3",hot:true,pillars:[
+  {l:"義務教育",seg:[{t:"Education is "},{b:"compulsory"},{t:" until the age of 15.　※「義務の」は compulsory / mandatory。"}]},
+  {l:"学費・奨学金",seg:[{t:"rising "},{b:"tuition fees"},{t:" 学費の高騰 ／ "},{b:"a scholarship"},{t:" 奨学金（給付型）／ student loans 学生ローン"}]},
+  {l:"批判的思考を育む",seg:[{t:"schools should "},{b:"foster critical thinking"},{t:" rather than "},{b:"rote learning"},{t:"　※foster / cultivate / nurture ＝育む。rote learning ＝丸暗記。"}]},
+  {l:"試験偏重",seg:[{t:"an over-emphasis on "},{b:"exam-oriented"},{t:" teaching ／ "},{b:"academic pressure"},{t:" 学業のプレッシャー"}]},
+  {l:"実務的な学び",seg:[{b:"vocational training"},{t:" 職業訓練 ／ "},{b:"a well-rounded education"},{t:" 全人的な教育 ／ lifelong learning 生涯学習"}]}
+]},
+{id:"V-2",rank:"A",title:"環境 Environment",art:"Writing Task 2 最頻出／Task 1 のグラフ題材",hot:true,pillars:[
+  {l:"温室効果ガス",seg:[{t:"cut "},{b:"greenhouse gas emissions"},{t:"　※「排出（量）」は emissions。動詞は emit / release。"}]},
+  {l:"化石燃料と再エネ",seg:[{t:"reduce our "},{b:"reliance on fossil fuels"},{t:" and shift to "},{b:"renewable energy"},{t:"（solar / wind / hydro）"}]},
+  {l:"持続可能性",seg:[{b:"sustainable"},{t:" development 持続可能な開発 ／ "},{b:"carbon footprint"},{t:" 二酸化炭素排出量（個人・組織の）"}]},
+  {l:"汚染・廃棄物",seg:[{b:"air pollution"},{t:" ／ "},{b:"single-use plastics"},{t:" 使い捨てプラ ／ landfill 埋立地 ／ "},{b:"biodegradable"},{t:" 生分解性の"}]},
+  {l:"対策を打つ",seg:[{t:"governments should "},{b:"impose stricter regulations"},{t:" on … ／ "},{b:"raise public awareness"},{t:" of …"}]}
+]},
+{id:"V-3",rank:"A",title:"テクノロジー Technology",art:"Writing Task 2／Speaking Part 1・3",hot:true,pillars:[
+  {l:"自動化",seg:[{b:"automation"},{t:" is likely to "},{b:"replace"},{t:" routine jobs ／ artificial intelligence (AI)"}]},
+  {l:"依存",seg:[{t:"be "},{b:"overly dependent on"},{t:" smartphones ／ "},{b:"screen time"},{t:" 画面を見る時間"}]},
+  {l:"利便性",seg:[{t:"technology has made communication "},{b:"far more efficient"},{t:"　※「はるかに」は far / significantly / considerably。very more は誤り。"}]},
+  {l:"負の側面",seg:[{b:"privacy concerns"},{t:" ／ "},{b:"cyberbullying"},{t:" ／ the spread of "},{b:"misinformation"},{t:" 誤情報の拡散"}]},
+  {l:"格差",seg:[{t:"the "},{b:"digital divide"},{t:" between urban and rural areas　※「格差」は divide / gap / disparity。"}]}
+]},
+{id:"V-4",rank:"A",title:"健康 Health",art:"Writing Task 2／Speaking Part 1・3",pillars:[
+  {l:"生活習慣病",seg:[{b:"lifestyle-related diseases"},{t:" such as "},{b:"obesity"},{t:" and diabetes"}]},
+  {l:"座りがちな生活",seg:[{t:"a "},{b:"sedentary lifestyle"},{t:" ／ "},{b:"a balanced diet"},{t:" バランスの取れた食事 ／ processed food 加工食品"}]},
+  {l:"予防",seg:[{b:"preventive"},{t:" healthcare is more cost-effective than treatment ／ "},{b:"life expectancy"},{t:" 平均寿命"}]},
+  {l:"心の健康",seg:[{b:"mental health"},{t:" ／ "},{b:"chronic stress"},{t:" 慢性的なストレス ／ "},{b:"burnout"},{t:" 燃え尽き"}]},
+  {l:"医療制度",seg:[{t:"a "},{b:"publicly funded"},{t:" healthcare system ／ "},{b:"an ageing population"},{t:" 高齢化する人口"}]}
+]},
+{id:"V-5",rank:"A",title:"仕事・キャリア Work",art:"Writing Task 2／Speaking Part 3",pillars:[
+  {l:"働き方",seg:[{b:"a work-life balance"},{t:" ／ "},{b:"remote working"},{t:" ／ "},{b:"flexible hours"},{t:" 時差出勤・フレックス"}]},
+  {l:"雇用",seg:[{b:"job security"},{t:" 雇用の安定 ／ "},{b:"the unemployment rate"},{t:" 失業率 ／ "},{b:"a labour shortage"},{t:" 人手不足"}]},
+  {l:"能力",seg:[{b:"transferable skills"},{t:" 応用の利く技能 ／ "},{b:"hands-on experience"},{t:" 実地経験 ／ "},{b:"an internship"},{t:" インターン"}]},
+  {l:"待遇",seg:[{t:"a decent "},{b:"salary"},{t:" ／ "},{b:"promotion prospects"},{t:" 昇進の見込み ／ "},{b:"job satisfaction"},{t:" 仕事の満足度"}]},
+  {l:"因果でつなぐ",seg:[{t:"Higher pay does not "},{b:"necessarily"},{t:" lead to greater motivation.　※necessarily ＝必ずしも。"}]}
+]},
+{id:"V-6",rank:"A",title:"都市・交通 Urbanisation & Transport",art:"Writing Task 2／Task 1 の地図問題",pillars:[
+  {l:"都市化",seg:[{b:"rapid urbanisation"},{t:" ／ "},{b:"overcrowding"},{t:" 過密 ／ "},{b:"the cost of living"},{t:" 生活費"}]},
+  {l:"渋滞",seg:[{b:"traffic congestion"},{t:" ／ "},{b:"rush hour"},{t:" ／ commuters 通勤者 ／ "},{b:"road tolls"},{t:" 通行料"}]},
+  {l:"公共交通",seg:[{b:"public transport"},{t:"（英）／ public transportation（米）／ "},{b:"subsidise"},{t:" fares 運賃を補助する"}]},
+  {l:"インフラ",seg:[{b:"infrastructure"},{t:" ／ "},{b:"pedestrian zones"},{t:" 歩行者天国 ／ "},{b:"cycle lanes"},{t:" 自転車レーン"}]},
+  {l:"地方",seg:[{b:"rural depopulation"},{t:" 地方の過疎化 ／ "},{b:"relocate"},{t:" 移転する ／ green spaces 緑地"}]}
+]},
+{id:"V-7",rank:"A",title:"政府・社会 Government & Society",art:"Writing Task 2／Speaking Part 3",pillars:[
+  {l:"政策",seg:[{t:"the government should "},{b:"allocate more funding to"},{t:" … ／ "},{b:"implement a policy"},{t:" 政策を実施する"}]},
+  {l:"税・規制",seg:[{b:"impose a tax on"},{t:" sugary drinks ／ "},{b:"ban"},{t:" ／ "},{b:"subsidise"},{t:" 補助金を出す ／ "},{b:"deterrent"},{t:" 抑止力"}]},
+  {l:"格差",seg:[{t:"the gap between "},{b:"the wealthy and the disadvantaged"},{t:" ／ "},{b:"social inequality"},{t:" ／ poverty 貧困"}]},
+  {l:"公共の利益",seg:[{t:"for "},{b:"the public good"},{t:" ／ "},{b:"taxpayers"},{t:" 納税者 ／ "},{b:"welfare benefits"},{t:" 社会保障給付"}]},
+  {l:"責任の所在",seg:[{t:"It should be "},{b:"the responsibility of individuals"},{t:" rather than the state to …　※「〜の責任」型は Task 2 頻出。"}]}
+]},
+{id:"V-8",rank:"A",title:"意見を述べる（機能表現）",art:"Writing Task 2 全題型／Speaking Part 3",hot:true,pillars:[
+  {l:"意見の提示",seg:[{b:"In my view,"},{t:" ／ "},{b:"I would argue that"},{t:" ／ "},{b:"Personally, I believe"},{t:"　※I think の連発を避ける。"}]},
+  {l:"強く賛成",seg:[{t:"I "},{b:"wholeheartedly agree"},{t:" that … ／ I am "},{b:"firmly convinced"},{t:" that …"}]},
+  {l:"部分的に賛成",seg:[{t:"I "},{b:"largely agree"},{t:", although … ／ "},{b:"There is some truth in"},{t:" this claim, but …"}]},
+  {l:"反論の前置き",seg:[{b:"Advocates of this view claim that"},{t:" … ／ "},{b:"Critics counter that"},{t:" …　※両論型で必須。"}]},
+  {l:"断定を弱める",seg:[{t:"This "},{b:"may well"},{t:" be true ／ "},{b:"tends to"},{t:" ／ "},{b:"in most cases"},{t:"　※言い切りすぎない hedging も採点対象。"}]}
+]},
+{id:"V-9",rank:"A",title:"因果・結果を述べる",art:"Writing Task 2 の Body／Problem-Solution 型",hot:true,pillars:[
+  {l:"原因（名詞）",seg:[{t:"The main "},{b:"cause of"},{t:" this problem is … ／ "},{b:"a contributing factor"},{t:" 一因"}]},
+  {l:"原因（動詞）",seg:[{t:"Poverty "},{b:"gives rise to"},{t:" crime. ／ "},{b:"stem from"},{t:" 〜に起因する ／ "},{b:"be attributed to"},{t:" 〜のせいとされる"}]},
+  {l:"結果",seg:[{t:"As "},{b:"a consequence"},{t:", … ／ This "},{b:"results in"},{t:" … ／ This "},{b:"has a significant impact on"},{t:" …"}]},
+  {l:"連鎖",seg:[{t:"This, "},{b:"in turn"},{t:", leads to … 　※因果を2段つなげると Coherence が上がる。"}]},
+  {l:"目的",seg:[{b:"so as to"},{t:" reduce waste ／ "},{b:"with a view to"},{t:" reducing waste　※with a view to の後ろは -ing。"}]}
+]},
+{id:"V-10",rank:"A",title:"対比・譲歩",art:"Writing Task 2／Task 1 の比較",hot:true,pillars:[
+  {l:"逆接",seg:[{b:"However,"},{t:" ／ "},{b:"Nevertheless,"},{t:" ／ "},{b:"On the other hand,"},{t:"　※But を文頭に置くのは Writing では避ける。"}]},
+  {l:"譲歩",seg:[{b:"Although"},{t:" costs are high, … ／ "},{b:"Despite"},{t:" the high costs, …　※Despite の後ろは名詞。Despite of は誤り。"}]},
+  {l:"対比（2者）",seg:[{b:"Whereas"},{t:" Japan relies on imports, Norway … ／ "},{b:"By contrast,"},{t:" …"}]},
+  {l:"追加",seg:[{b:"Moreover,"},{t:" ／ "},{b:"Furthermore,"},{t:" ／ "},{b:"In addition,"},{t:"　※Also を文頭で多用しない。"}]},
+  {l:"例示",seg:[{b:"For instance,"},{t:" ／ "},{b:"A case in point is"},{t:" … ／ "},{b:"Take Japan as an example."}]}
+]},
+{id:"V-11",rank:"B",title:"犯罪・法 Crime & Law",art:"Writing Task 2／Speaking Part 3",pillars:[
+  {l:"犯罪",seg:[{b:"commit a crime"},{t:" 罪を犯す ／ "},{b:"the crime rate"},{t:" ／ "},{b:"reoffend"},{t:" 再犯する"}]},
+  {l:"刑罰",seg:[{b:"a harsh sentence"},{t:" 重い刑 ／ "},{b:"imprisonment"},{t:" ／ "},{b:"a fine"},{t:" 罰金 ／ "},{b:"community service"},{t:" 社会奉仕"}]},
+  {l:"抑止と更生",seg:[{t:"Prison should focus on "},{b:"rehabilitation"},{t:" 更生 rather than "},{b:"punishment"},{t:" 処罰."}]},
+  {l:"根本原因",seg:[{t:"tackle the "},{b:"root causes"},{t:" of crime, such as unemployment and "},{b:"a lack of education"}]},
+  {l:"監視",seg:[{b:"surveillance cameras"},{t:" ／ "},{b:"law enforcement"},{t:" 法執行機関 ／ "},{b:"deter"},{t:" 抑止する"}]}
+]},
+{id:"V-12",rank:"B",title:"メディア・広告 Media & Advertising",art:"Writing Task 2／Speaking Part 3",pillars:[
+  {l:"影響",seg:[{t:"advertising "},{b:"influences consumer behaviour"},{t:" ／ "},{b:"target"},{t:" young audiences"}]},
+  {l:"誇大広告",seg:[{b:"misleading claims"},{t:" 誤解を招く表示 ／ "},{b:"exaggerate"},{t:" 誇張する ／ "},{b:"manipulate"},{t:" 操作する"}]},
+  {l:"報道",seg:[{b:"biased coverage"},{t:" 偏った報道 ／ "},{b:"a reliable source"},{t:" ／ "},{b:"sensationalism"},{t:" 扇情主義"}]},
+  {l:"SNS",seg:[{b:"social media platforms"},{t:" ／ "},{b:"go viral"},{t:" 拡散する ／ "},{b:"an influencer"},{t:"　※SNS は和製英語。"}]},
+  {l:"規制",seg:[{t:"Advertising aimed at children should be "},{b:"strictly regulated"},{t:"."}]}
+]},
+{id:"V-13",rank:"B",title:"文化・伝統 Culture & Tradition",art:"Writing Task 2／Speaking Part 2・3",pillars:[
+  {l:"継承",seg:[{b:"preserve"},{t:" traditional crafts ／ "},{b:"pass down"},{t:" from generation to generation"}]},
+  {l:"消滅",seg:[{b:"die out"},{t:" 廃れる ／ "},{b:"be at risk of disappearing"},{t:" ／ "},{b:"heritage"},{t:" 遺産"}]},
+  {l:"グローバル化",seg:[{b:"globalisation"},{t:" has led to "},{b:"cultural homogenisation"},{t:" 文化の均質化"}]},
+  {l:"多様性",seg:[{b:"cultural diversity"},{t:" ／ "},{b:"a multicultural society"},{t:" ／ "},{b:"mutual understanding"},{t:" 相互理解"}]},
+  {l:"アイデンティティ",seg:[{t:"a strong sense of "},{b:"national identity"},{t:" ／ "},{b:"a sense of belonging"},{t:" 帰属意識"}]}
+]},
+{id:"V-14",rank:"B",title:"家族・世代 Family & Generations",art:"Writing Task 2／Speaking Part 1・2",pillars:[
+  {l:"家族形態",seg:[{t:"a "},{b:"nuclear family"},{t:" 核家族 ／ an "},{b:"extended family"},{t:" 拡大家族 ／ "},{b:"a single-parent family"}]},
+  {l:"子育て",seg:[{b:"upbringing"},{t:" 育ち・しつけ ／ "},{b:"raise / bring up"},{t:" children ／ "},{b:"parenting"},{t:" 子育て"}]},
+  {l:"世代",seg:[{t:"the "},{b:"generation gap"},{t:" ／ "},{b:"the elderly"},{t:" 高齢者（複数扱い）／ "},{b:"one's peers"},{t:" 同年代"}]},
+  {l:"人口",seg:[{t:"a "},{b:"declining birth rate"},{t:" 出生率の低下 ／ "},{b:"an ageing society"},{t:" 高齢化社会"}]},
+  {l:"役割",seg:[{b:"play a crucial role in"},{t:" a child's development ／ "},{b:"a role model"},{t:" 手本となる人"}]}
+]},
+{id:"V-15",rank:"B",title:"グラフを描写する（Task 1 動詞・名詞）",art:"Writing Task 1 必修",hot:true,pillars:[
+  {l:"増える",seg:[{b:"rise / increase / grow / climb"},{t:" ／ 急増は "},{b:"soar / surge / rocket"},{t:"　※rise は自動詞、raise は他動詞。"}]},
+  {l:"減る",seg:[{b:"fall / decline / decrease / drop"},{t:" ／ 急減は "},{b:"plummet / plunge"},{t:" ／ 緩やかは dip"}]},
+  {l:"横ばい・変動",seg:[{b:"remain stable"},{t:" ／ "},{b:"level off / plateau"},{t:" 頭打ちになる ／ "},{b:"fluctuate"},{t:" 変動する"}]},
+  {l:"最大・最小",seg:[{t:"reach "},{b:"a peak of"},{t:" 30% in 2015 ／ hit "},{b:"a low of"},{t:" 5% ／ "},{b:"bottom out"},{t:" 底を打つ"}]},
+  {l:"動詞と名詞の両建て",seg:[{t:"Sales "},{b:"rose sharply"},{t:"（動詞＋副詞）＝ There was "},{b:"a sharp rise"},{t:" in sales（形容詞＋名詞）　※両方書けると LR が上がる。"}]}
+]},
+{id:"V-16",rank:"B",title:"数量・割合の表現",art:"Writing Task 1／Task 2 の一般化",hot:true,pillars:[
+  {l:"割合",seg:[{t:"a "},{b:"significant proportion of"},{t:" students ／ "},{b:"roughly a third of"},{t:" ／ "},{b:"just under half"},{t:" ほぼ半数弱"}]},
+  {l:"倍数",seg:[{b:"twice as many as"},{t:" ／ "},{b:"three times higher than"},{t:" ／ "},{b:"double"},{t:"（動詞で「倍増する」）"}]},
+  {l:"程度の副詞",seg:[{b:"sharply / dramatically"},{t:" 急激に ／ "},{b:"gradually / steadily"},{t:" 徐々に ／ "},{b:"slightly / marginally"},{t:" わずかに"}]},
+  {l:"概数",seg:[{b:"approximately"},{t:" ／ "},{b:"around"},{t:" ／ "},{b:"nearly"},{t:" ／ "},{b:"well over"},{t:" 優に〜を超える"}]},
+  {l:"人数の主語",seg:[{t:"○ "},{b:"The number of tourists has risen"},{t:".　※×Tourists have increased. は主語が誤り。"}]}
+]},
+{id:"V-17",rank:"C",title:"旅行・観光 Tourism",art:"Speaking Part 1・2／Writing Task 2",pillars:[
+  {l:"観光",seg:[{b:"a tourist attraction"},{t:" 観光名所 ／ "},{b:"a landmark"},{t:" ／ "},{b:"a scenic view"},{t:" 景色の良い眺め"}]},
+  {l:"旅程",seg:[{b:"book accommodation"},{t:" 宿を取る ／ "},{b:"a package tour"},{t:" ／ "},{b:"a stopover"},{t:" 経由地での滞在"}]},
+  {l:"良い面",seg:[{t:"Tourism "},{b:"boosts the local economy"},{t:" and "},{b:"creates job opportunities"},{t:"."}]},
+  {l:"悪い面",seg:[{b:"overtourism"},{t:" ／ "},{b:"put a strain on"},{t:" local infrastructure ／ damage fragile ecosystems"}]},
+  {l:"体験を語る",seg:[{t:"It was "},{b:"a once-in-a-lifetime experience"},{t:" ／ "},{b:"breathtaking"},{t:" 息をのむような"}]}
+]},
+{id:"V-18",rank:"C",title:"スポーツ・余暇 Sport & Leisure",art:"Speaking Part 1・2",pillars:[
+  {l:"する・やる",seg:[{b:"play"},{t:" football（球技）／ "},{b:"do"},{t:" judo（個人競技）／ "},{b:"go"},{t:" swimming（-ing の活動）"}]},
+  {l:"習慣",seg:[{t:"I "},{b:"work out"},{t:" twice a week ／ "},{b:"keep fit"},{t:" 体を鍛えておく ／ "},{b:"unwind"},{t:" くつろぐ"}]},
+  {l:"効果",seg:[{b:"teamwork and discipline"},{t:" ／ "},{b:"relieve stress"},{t:" ／ "},{b:"a sense of achievement"},{t:" 達成感"}]},
+  {l:"観戦",seg:[{b:"a spectator"},{t:" 観客 ／ "},{b:"support a team"},{t:" ／ "},{b:"an amateur"},{t:" ⇔ a professional"}]},
+  {l:"趣味",seg:[{t:"I'm "},{b:"really into"},{t:" photography ／ "},{b:"take up"},{t:" a new hobby 始める ／ in my "},{b:"spare time"}]}
+]},
+{id:"V-19",rank:"C",title:"動物・食料 Animals & Food",art:"Writing Task 2／Reading の頻出テーマ",pillars:[
+  {l:"絶滅",seg:[{b:"endangered species"},{t:" ／ "},{b:"become extinct"},{t:" ／ "},{b:"habitat loss"},{t:" 生息地の喪失"}]},
+  {l:"保護",seg:[{b:"conservation"},{t:" 保全 ／ "},{b:"a nature reserve"},{t:" 自然保護区 ／ "},{b:"breeding programmes"},{t:" 繁殖計画"}]},
+  {l:"食料生産",seg:[{b:"agriculture"},{t:" ／ "},{b:"crop yields"},{t:" 収穫量 ／ "},{b:"pesticides"},{t:" 農薬 ／ "},{b:"organic farming"}]},
+  {l:"食の課題",seg:[{b:"food waste"},{t:" ／ "},{b:"food security"},{t:" 食料安全保障 ／ "},{b:"imported goods"},{t:" 輸入品"}]},
+  {l:"倫理",seg:[{b:"animal welfare"},{t:" 動物福祉 ／ "},{b:"testing on animals"},{t:" 動物実験 ／ a "},{b:"plant-based"},{t:" diet"}]}
+]},
+{id:"V-20",rank:"C",title:"高校生活を語る（自分ネタの準備）",art:"Speaking Part 1 頻出／留学出願のエッセイにも流用可",pillars:[
+  {l:"学年を言う",seg:[{t:"I'm in "},{b:"my second year of high school"},{t:"（＝ Year 11 相当）　※日本の「高2」は直訳せず学年数で言う。"}]},
+  {l:"科目",seg:[{t:"My favourite subject is … because it's "},{b:"intellectually challenging"},{t:" ／ "},{b:"I struggle with"},{t:" maths 苦手だ"}]},
+  {l:"部活",seg:[{t:"I'm a member of the "},{b:"school brass band"},{t:" ／ "},{b:"extracurricular activities"},{t:" 課外活動"}]},
+  {l:"進路",seg:[{t:"I'm "},{b:"planning to study abroad"},{t:" ／ I'd like to "},{b:"major in"},{t:" economics 専攻する"}]},
+  {l:"理由を足す型",seg:[{t:"…, "},{b:"mainly because"},{t:" … . "},{b:"For example,"},{t:" last year I …　※Part 1 でも必ず<b>理由＋具体例</b>まで足す。"}]}
+]}
+];
+var RANK_LABEL={A:"A 必修",B:"B 得点源",C:"C 上積み"};
+var RANK_NOTE={A:"Band 6.0 を取るまでに必ず自動化する",B:"6.0→6.5 を押し上げる層",C:"6.5→7.0 と Speaking のネタ切れ対策"};
+
+/* ===== Writing 型の柱 ===== */
+var WRITE_ALL=[
+{id:"W-1",rank:"A",title:"Task 2 の設計図（40分の使い方）",art:"250語以上／配点は Task 1 の2倍",hot:true,pillars:[
+  {l:"時間配分",seg:[{t:"設問分析＋構想 "},{b:"5分"},{t:" → 執筆 "},{b:"30分"},{t:" → 見直し "},{b:"5分"},{t:"　※Task 2 を先に書く人も多い（配点が2倍のため）。"}]},
+  {l:"語数",seg:[{t:"最低 "},{b:"250語"},{t:"。下回ると "},{b:"Task Response"},{t:" が減点。目安は "},{b:"260〜290語"},{t:"（書きすぎると精度が落ちる）。"}]},
+  {l:"構成",seg:[{b:"Introduction → Body 1 → Body 2 → Conclusion"},{t:" の4段落。段落は "},{b:"4つ"},{t:"が基本形。"}]},
+  {l:"採点4項目",seg:[{b:"Task Response"},{t:"（設問に答えたか）／"},{b:"Coherence and Cohesion"},{t:"（流れ）／"},{b:"Lexical Resource"},{t:"（語彙）／"},{b:"Grammatical Range and Accuracy"},{t:"（文法）　※各25%。"}]},
+  {l:"最大の失点",seg:[{t:"設問の"},{b:"すべての部分"},{t:"に答えていない（例：two-part question の片方を落とす）と、他がよくても Task Response は "},{b:"5点台"},{t:"で頭打ちになる。"}]}
+]},
+{id:"W-2",rank:"A",title:"Task 2 Introduction の型",art:"2文構成／全題型共通",hot:true,pillars:[
+  {l:"1文目",seg:[{t:"設問文の"},{b:"言い換え（paraphrase）"},{t:"。※設問をそのまま写すと、その分は"},{b:"語数に数えられない"},{t:"。"}]},
+  {l:"2文目",seg:[{t:"自分の立場＝"},{b:"thesis statement"},{t:"。「この小論文は〜を論じる」ではなく、"},{b:"結論そのもの"},{t:"を先に書く。"}]},
+  {l:"雛形",seg:[{t:"It is often argued that … . "},{b:"In my view, although X has some merit, Y is far more important."},{t:"　※In my view で立場を明示。"}]},
+  {l:"やらないこと",seg:[{t:"×一般論の飾り（"},{b:"Nowadays, in this modern world"},{t:" など）で1文使う。内容ゼロで語数だけ増える典型。"}]},
+  {l:"長さ",seg:[{t:"Introduction は "},{b:"35〜50語"},{t:"。ここに時間をかけすぎない。"}]}
+]},
+{id:"W-3",rank:"A",title:"Task 2 Body の型（PEEL）",art:"1段落＝1つの主張",hot:true,pillars:[
+  {l:"P Point",seg:[{t:"段落の最初に "},{b:"topic sentence"},{t:"。この段落で何を主張するかを1文で。"}]},
+  {l:"E Explain",seg:[{t:"なぜそう言えるかを "},{b:"2〜3文"},{t:"で展開。"},{b:"This is because … . As a result, …"},{t:" と因果を伸ばす。"}]},
+  {l:"E Example",seg:[{t:"具体例。"},{b:"For instance, in Japan, …"},{t:"　※統計の"},{b:"捏造は不要"},{t:"。身近な例・一般的事実で十分。"}]},
+  {l:"L Link",seg:[{t:"主張に戻す1文。"},{b:"This suggests that …"},{t:" ／ "},{b:"Therefore, …"}]},
+  {l:"段落の長さ",seg:[{t:"Body は各 "},{b:"90〜110語"},{t:"。1段落に主張を2つ以上詰めると "},{b:"Coherence"},{t:" が落ちる。"}]}
+]},
+{id:"W-4",rank:"A",title:"Task 2 Conclusion の型",art:"1〜2文／新情報は入れない",pillars:[
+  {l:"役割",seg:[{t:"本論の"},{b:"要約＋立場の再提示"},{t:"。"},{b:"新しい論点は絶対に足さない"},{t:"。"}]},
+  {l:"雛形",seg:[{b:"In conclusion,"},{t:" while … , I believe that … . "},{b:"Governments should therefore prioritise …"},{t:"（提言で締めると強い）"}]},
+  {l:"言い換え",seg:[{t:"Introduction と"},{b:"同じ語"},{t:"を並べない。thesis の語を "},{b:"別の表現"},{t:"に置き換えて書く。"}]},
+  {l:"時間切れ対策",seg:[{t:"残り3分なら Body を切ってでも "},{b:"Conclusion を必ず書く"},{t:"。結論なしは Task Response の減点が大きい。"}]},
+  {l:"避ける表現",seg:[{t:"×"},{b:"To sum up my essay"},{t:"／×As I said before　→ ○ In conclusion, / Overall,"}]}
+]},
+{id:"W-5",rank:"A",title:"題型① Opinion（どの程度賛成か）",art:"To what extent do you agree or disagree?",hot:true,pillars:[
+  {l:"設問の読み方",seg:[{t:"「"},{b:"どの程度"},{t:"賛成か」なので、"},{b:"完全賛成／完全反対／部分的に賛成"},{t:"のどれでもよい。ただし"},{b:"立場を最後までぶらさない"},{t:"。"}]},
+  {l:"構成A（片側）",seg:[{t:"Body 1・Body 2 とも "},{b:"自分の立場の理由"},{t:"を2つ。最も書きやすい。"}]},
+  {l:"構成B（部分賛成）",seg:[{t:"Body 1 で "},{b:"相手の言い分を認める"},{t:"、Body 2 で "},{b:"自分の立場がより重要"},{t:"だと示す。"}]},
+  {l:"必須表現",seg:[{b:"I largely agree with this view, although …"},{t:" ／ "},{b:"While there is some merit in …, I would argue that …"}]},
+  {l:"減点例",seg:[{t:"両論を並べただけで"},{b:"自分の意見がない"},{t:"→ Task Response が大きく落ちる。Opinion 型は"},{b:"必ず立場を出す"},{t:"。"}]}
+]},
+{id:"W-6",rank:"A",title:"題型② Discussion（両論＋自分の意見）",art:"Discuss both views and give your own opinion.",hot:true,pillars:[
+  {l:"必須要素",seg:[{t:"①"},{b:"View A"},{t:" ②"},{b:"View B"},{t:" ③"},{b:"自分の意見"},{t:"の"},{b:"3つ全部"},{t:"。1つでも欠けると Task Response が5点台。"}]},
+  {l:"構成",seg:[{t:"Body 1 ＝ View A（他人の意見として）／ Body 2 ＝ View B ＋ "},{b:"自分はこちら"},{t:"、と重ねるのが最短。"}]},
+  {l:"他人の意見の書き方",seg:[{b:"Those who support … argue that …"},{t:" ／ "},{b:"It is often claimed that …"},{t:"　※ここでは I を使わない。"}]},
+  {l:"自分の意見",seg:[{t:"Body 2 の最後か Conclusion で "},{b:"Personally, I side with the latter view"},{t:" と明示。"}]},
+  {l:"注意",seg:[{t:"両論の"},{b:"分量をほぼ均等"},{t:"に。片方が3行では「両方 discuss した」と見なされにくい。"}]}
+]},
+{id:"W-7",rank:"B",title:"題型③ Problem & Solution",art:"What are the causes? What measures can be taken?",pillars:[
+  {l:"構成",seg:[{t:"Body 1 ＝ "},{b:"原因（2つ）"},{t:"／ Body 2 ＝ "},{b:"解決策（2つ）"},{t:"。"},{b:"原因と解決策を対応させる"},{t:"と説得力が上がる。"}]},
+  {l:"原因の書き方",seg:[{b:"One of the principal causes is …"},{t:" ／ "},{b:"This largely stems from …"}]},
+  {l:"解決策の書き方",seg:[{b:"An effective measure would be to …"},{t:" ／ "},{b:"Governments could introduce …"},{t:"　※実行主体（誰が）を必ず書く。"}]},
+  {l:"効果まで書く",seg:[{t:"解決策は「やる」だけで終えず "},{b:"If this were implemented, … would be likely to …"},{t:" と効果まで。"}]},
+  {l:"注意",seg:[{t:"設問が cause を聞いていないのに原因を長々書くと"},{b:"設問外"},{t:"。まず設問の"},{b:"疑問文の数"},{t:"を数える。"}]}
+]},
+{id:"W-8",rank:"B",title:"題型④ Advantages & Disadvantages",art:"Do the advantages outweigh the disadvantages?",pillars:[
+  {l:"2種類ある",seg:[{t:"①「利点と欠点を述べよ」＝"},{b:"意見不要"},{t:"／②「利点は欠点を"},{b:"上回るか"},{t:"」＝"},{b:"意見が必要"},{t:"。設問を必ず読み分ける。"}]},
+  {l:"上回る型の書き方",seg:[{b:"The benefits clearly outweigh the drawbacks."},{t:" を Introduction で明示し、Body で理由づけ。"}]},
+  {l:"語彙",seg:[{b:"benefits / merits / upsides"},{t:" ⇔ "},{b:"drawbacks / downsides"},{t:"　※advantage の連呼を避ける。"}]},
+  {l:"比較の一文",seg:[{b:"Although … poses a real risk, this is outweighed by …"}]},
+  {l:"注意",seg:[{t:"利点3つ・欠点1つのように"},{b:"分量が偏る"},{t:"と、両方を扱ったと見なされにくい。"}]}
+]},
+{id:"W-9",rank:"A",title:"Task 1 の型（Overview が命）",art:"150語以上／20分",hot:true,pillars:[
+  {l:"構成",seg:[{b:"Introduction（図の言い換え1文）→ Overview（全体の傾向2文）→ Body 1 → Body 2"},{t:" の4段落。"}]},
+  {l:"Overview",seg:[{t:"Overview がないと "},{b:"Task Achievement"},{t:" は "},{b:"5"},{t:" 止まり。"},{b:"Overall,"},{t:" で始め、"},{b:"数字は書かない"},{t:"で全体傾向だけを述べる。"}]},
+  {l:"Overview に書くこと",seg:[{t:"①"},{b:"最大・最小"},{t:"は何か ②"},{b:"全体として増えたか減ったか"},{t:"（または最も目立つ差）。この2点だけ。"}]},
+  {l:"Body",seg:[{t:"数値は"},{b:"根拠として選んで"},{t:"書く。全部の数字を書き写すのは"},{b:"減点"},{t:"。"},{b:"比較"},{t:"の文にして初めて点になる。"}]},
+  {l:"絶対に書かないこと",seg:[{t:"×"},{b:"自分の意見・理由の推測"},{t:"（The reason for this is … など）。Task 1 は"},{b:"見たままの描写のみ"},{t:"。"}]}
+]},
+{id:"W-10",rank:"A",title:"Task 1 の時制と冒頭文",art:"図の年号を必ず見る",pillars:[
+  {l:"時制",seg:[{t:"過去の年号 → "},{b:"過去形"},{t:"／将来予測 → "},{b:"is expected to / will"},{t:"／年号なし・一般的な図 → "},{b:"現在形"},{t:"。"}]},
+  {l:"冒頭文の型",seg:[{t:"The "},{b:"line graph"},{t:" "},{b:"illustrates"},{t:" the proportion of … "},{b:"between 2010 and 2022"},{t:"."}]},
+  {l:"言い換え動詞",seg:[{b:"shows / illustrates / compares / gives information about"},{t:"　※The graph shows を毎回使わない。"}]},
+  {l:"単位の言い換え",seg:[{t:"the number of … ／ the "},{b:"proportion"},{t:" of … ／ the "},{b:"figure for"},{t:" …（「〜の数値」の万能表現）"}]},
+  {l:"データ引用",seg:[{t:"…, "},{b:"at just over 40%"},{t:" ／ "},{b:"compared with"},{t:" 25% in 2010　※at / compared with で数字を文に埋める。"}]}
+]},
+{id:"W-11",rank:"B",title:"Task 1 プロセス図・地図の型",art:"グラフ以外の出題",pillars:[
+  {l:"プロセス図の構成",seg:[{t:"Introduction → Overview（"},{b:"段階の数"},{t:"と、"},{b:"始点と終点"},{t:"）→ 各段階を順に。"}]},
+  {l:"プロセスの時制",seg:[{t:"原則 "},{b:"受動態の現在形"},{t:"。"},{b:"The waste is collected and then transported to …"}]},
+  {l:"順序の語",seg:[{b:"Initially / First of all"},{t:" → "},{b:"Subsequently / At the next stage"},{t:" → "},{b:"Finally"}]},
+  {l:"地図の時制",seg:[{t:"過去と現在の比較なら "},{b:"現在完了 or 過去形"},{t:"。"},{b:"The forest has been replaced by a car park."}]},
+  {l:"位置の表現",seg:[{b:"to the north of"},{t:" ／ "},{b:"adjacent to"},{t:" 隣接して ／ "},{b:"has been converted into"},{t:" 〜に転用された"}]}
+]},
+{id:"W-12",rank:"B",title:"つなぎ語（Cohesion）の使い分け",art:"多すぎても減点される",pillars:[
+  {l:"原則",seg:[{t:"つなぎ語は"},{b:"多いほど良いわけではない"},{t:"。"},{b:"機械的で不自然"},{t:"な多用は Coherence and Cohesion の減点対象。"}]},
+  {l:"段落の頭",seg:[{b:"Firstly, / Secondly,"},{t:" は各段落に1つまで。"},{b:"文ごとに使わない"},{t:"。"}]},
+  {l:"代名詞・言い換え",seg:[{t:"つなぎ語より "},{b:"this / these / such measures"},{t:" などの"},{b:"参照表現"},{t:"で前文とつなぐほうが自然。"}]},
+  {l:"避ける",seg:[{t:"×"},{b:"Last but not least"},{t:"／×"},{b:"and so on"},{t:"／×"},{b:"etc."},{t:"　いずれもアカデミックな文章では不適切。"}]},
+  {l:"評価のされ方",seg:[{t:"Band 7 の条件は「情報を"},{b:"論理的に配列"},{t:"し、つなぎ語を"},{b:"過不足なく"},{t:"使う」こと。"}]}
+]},
+{id:"W-13",rank:"C",title:"見直し5分でやること",art:"提出前チェックリスト",pillars:[
+  {l:"1",seg:[{t:"設問の"},{b:"すべての問い"},{t:"に答えたか（two-part question の片落ちがないか）"}]},
+  {l:"2",seg:[{t:"三単現の "},{b:"s"},{t:"、名詞の "},{b:"複数形"},{t:"、"},{b:"冠詞"},{t:"（a / the / 無冠詞）"}]},
+  {l:"3",seg:[{t:"同じ語の"},{b:"繰り返し"},{t:"を1〜2か所だけ言い換える（全部やる時間はない）"}]},
+  {l:"4",seg:[{t:"Task 1 に "},{b:"Overview"},{t:" があるか、Task 2 に "},{b:"Conclusion"},{t:" があるか"}]},
+  {l:"5",seg:[{t:"語数。"},{b:"数えるのではなく"},{t:"、普段から「自分の字で何行＝250語」を把握しておく。"}]}
+]}
+];
+
+/* ===== Task 1 図つき演習 ===== */
+var T1Q_ALL=[
+{id:"T1-1",hot:true,theme:"折れ線グラフ（2か国の再エネ比率）",tag:"line graph｜20分・150語以上",
+ setrei:"The graph below shows the percentage of electricity generated from renewable sources in Germany and Japan between 2010 and 2022.",
+ fig:'<svg viewBox="0 0 460 250" width="100%" style="max-width:460px;" role="img" aria-label="2010年から2022年のドイツと日本の再生可能エネルギー比率の折れ線グラフ">'+
+   '<line x1="55" y1="210" x2="435" y2="210" stroke="#3A372F" stroke-width="1.2"/>'+
+   '<line x1="55" y1="20" x2="55" y2="210" stroke="#3A372F" stroke-width="1.2"/>'+
+   '<g stroke="#D7D1C2" stroke-width="1">'+
+     '<line x1="55" y1="172" x2="435" y2="172"/><line x1="55" y1="134" x2="435" y2="134"/>'+
+     '<line x1="55" y1="96" x2="435" y2="96"/><line x1="55" y1="58" x2="435" y2="58"/>'+
+     '<line x1="55" y1="20" x2="435" y2="20"/></g>'+
+   '<g font-size="11" fill="#8C8475" text-anchor="end">'+
+     '<text x="48" y="214">0</text><text x="48" y="176">10</text><text x="48" y="138">20</text>'+
+     '<text x="48" y="100">30</text><text x="48" y="62">40</text><text x="48" y="24">50</text></g>'+
+   '<text x="14" y="118" font-size="11" fill="#8C8475" transform="rotate(-90 14 118)" text-anchor="middle">%</text>'+
+   '<g font-size="11" fill="#8C8475" text-anchor="middle">'+
+     '<text x="55" y="228">2010</text><text x="149" y="228">2013</text><text x="243" y="228">2016</text>'+
+     '<text x="336" y="228">2019</text><text x="430" y="228">2022</text></g>'+
+   '<polyline points="55,145 149,119 243,100 336,50 430,43" fill="none" stroke="#A8412F" stroke-width="2.4"/>'+
+   '<polyline points="55,172 149,168 243,153 336,142 430,126" fill="none" stroke="#22404F" stroke-width="2.4" stroke-dasharray="6 4"/>'+
+   '<g><rect x="300" y="164" width="16" height="3" fill="#A8412F"/><text x="322" y="170" font-size="11" fill="#3A372F">Germany</text>'+
+     '<rect x="300" y="184" width="16" height="3" fill="#22404F"/><text x="322" y="190" font-size="11" fill="#3A372F">Japan</text></g>'+
+   '</svg>',
+ toi:"Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.（まず Overview の2文を口に出してから開く）",
+ ans:[
+  {l:"Overview",b:"<em>数字を書かずに</em>2点だけ。①両国とも期間を通じて上昇した ②ドイツは一貫して日本を上回り、その差は拡大した。<span class=\"model\">Overall, the proportion of renewable electricity rose in both countries over the period. However, Germany remained well ahead of Japan throughout, and the gap between the two widened considerably.</span>"},
+  {l:"Introduction",b:"設問文の言い換え。The graph shows をそのまま写さない。<span class=\"model\">The line graph illustrates how the share of electricity produced from renewable sources changed in Germany and Japan over a twelve-year period from 2010.</span>"},
+  {l:"Body 1（独）",b:"<span class=\"model\">In 2010, around 17% of Germany's electricity came from renewables. This figure climbed steadily to roughly 29% by 2016, before rising sharply to 42% in 2019. Growth then levelled off, reaching a peak of approximately 44% in 2022.</span>"},
+  {l:"Body 2（日）",b:"<span class=\"model\">Japan, by contrast, began at just 10% and saw almost no change until 2013. Thereafter the figure grew gradually, standing at around 22% in 2022 — less than half the German figure in the same year.</span>"},
+  {l:"使った表現",b:"climb steadily / rise sharply / level off / reach a peak of / stand at / by contrast / the gap widened　※<code>V-15</code>「グラフを描写する」の柱と対応。"},
+  {l:"減点ポイント",kekka:true,b:"①Overview なし → Task Achievement 5点止まり ②全部の年の数字を羅列 ③<em>理由の推測</em>（This is because Germany invested in wind power…）は Task 1 では書かない ④時制を現在形にする（2022年までの過去データなので過去形）"}
+ ]},
+{id:"T1-2",theme:"棒グラフ（年齢層別のSNS利用時間）",tag:"bar chart｜20分・150語以上",
+ setrei:"The chart below shows the average time per day spent on social media by different age groups in one country in 2024.",
+ fig:'<svg viewBox="0 0 460 250" width="100%" style="max-width:460px;" role="img" aria-label="年齢層別の1日あたりSNS利用時間の棒グラフ">'+
+   '<line x1="60" y1="210" x2="435" y2="210" stroke="#3A372F" stroke-width="1.2"/>'+
+   '<line x1="60" y1="20" x2="60" y2="210" stroke="#3A372F" stroke-width="1.2"/>'+
+   '<g stroke="#D7D1C2" stroke-width="1">'+
+     '<line x1="60" y1="163" x2="435" y2="163"/><line x1="60" y1="115" x2="435" y2="115"/>'+
+     '<line x1="60" y1="68" x2="435" y2="68"/><line x1="60" y1="20" x2="435" y2="20"/></g>'+
+   '<g font-size="11" fill="#8C8475" text-anchor="end">'+
+     '<text x="53" y="214">0</text><text x="53" y="167">50</text><text x="53" y="119">100</text>'+
+     '<text x="53" y="72">150</text><text x="53" y="24">200</text></g>'+
+   '<text x="16" y="115" font-size="11" fill="#8C8475" transform="rotate(-90 16 115)" text-anchor="middle">minutes</text>'+
+   '<g fill="#22404F">'+
+     '<rect x="70" y="39" width="50" height="171"/><rect x="142" y="63" width="50" height="147"/>'+
+     '<rect x="214" y="106" width="50" height="104"/><rect x="286" y="139" width="50" height="71"/>'+
+     '<rect x="358" y="172" width="50" height="38"/></g>'+
+   '<g font-size="11" fill="#3A372F" text-anchor="middle">'+
+     '<text x="95" y="34">180</text><text x="167" y="58">155</text><text x="239" y="101">110</text>'+
+     '<text x="311" y="134">75</text><text x="383" y="167">40</text></g>'+
+   '<g font-size="11" fill="#8C8475" text-anchor="middle">'+
+     '<text x="95" y="228">13–19</text><text x="167" y="228">20–29</text><text x="239" y="228">30–39</text>'+
+     '<text x="311" y="228">40–49</text><text x="383" y="228">50+</text></g>'+
+   '</svg>',
+ toi:"Summarise the information by selecting and reporting the main features, and make comparisons where relevant.（比較の文を3つ作ってから開く）",
+ ans:[
+  {l:"Overview",b:"<span class=\"model\">Overall, time spent on social media fell consistently as age increased, with teenagers devoting by far the most time and those aged over 50 the least.</span>　※単調な傾向のグラフは「<em>年齢が上がるほど減る</em>」の一文で全体が言い切れる。"},
+  {l:"Body 1",b:"<span class=\"model\">Teenagers aged 13 to 19 spent an average of 180 minutes, or three hours, a day on social media. The 20–29 age group followed closely, at 155 minutes.</span>"},
+  {l:"Body 2",b:"<span class=\"model\">From the age of 30, usage dropped markedly. People in their thirties spent 110 minutes per day, while the figure for those in their forties was 75 minutes. The over-50s recorded the lowest usage at just 40 minutes — less than a quarter of the teenage figure.</span>"},
+  {l:"比較の作り方",b:"①倍数 <code>more than four times as much as</code> ②差 <code>140 minutes higher than</code> ③序列 <code>the second highest</code>　※単位の言い換え（180 minutes ＝ three hours）は語彙点になる。"},
+  {l:"減点ポイント",kekka:true,b:"①5本の棒を上から順に読み上げるだけ（比較ゼロ）②<em>Overview を Body の後に書く</em>のは可だが、書き忘れが最多の失点 ③×Teenagers are increasing → 増減のない一時点のグラフに「増えた」は使えない"}
+ ]},
+{id:"T1-3",theme:"円グラフ2つ（家計支出の30年比較）",tag:"pie charts｜変化の比較",
+ setrei:"The pie charts below compare how an average household in one country divided its spending in 1995 and 2025.",
+ fig:'<svg viewBox="0 0 460 236" width="100%" style="max-width:460px;" role="img" aria-label="1995年と2025年の家計支出の割合を示す2つの円グラフ">'+
+   /* 各扇形は円周の終端まで描き、次の扇形が上書きする（隙間が出ない） */
+   '<g transform="rotate(-90 120 110)" fill="none" stroke-width="60">'+
+     '<circle cx="120" cy="110" r="30" stroke="#A8412F" stroke-dasharray="188.50 400" stroke-dashoffset="0"/>'+
+     '<circle cx="120" cy="110" r="30" stroke="#22404F" stroke-dasharray="131.95 400" stroke-dashoffset="-56.55"/>'+
+     '<circle cx="120" cy="110" r="30" stroke="#3C6076" stroke-dasharray="84.83 400" stroke-dashoffset="-103.67"/>'+
+     '<circle cx="120" cy="110" r="30" stroke="#C9A227" stroke-dasharray="56.55 400" stroke-dashoffset="-131.95"/>'+
+     '<circle cx="120" cy="110" r="30" stroke="#8C8475" stroke-dasharray="33.93 400" stroke-dashoffset="-154.57"/></g>'+
+   '<g transform="rotate(-90 330 110)" fill="none" stroke-width="60">'+
+     '<circle cx="330" cy="110" r="30" stroke="#A8412F" stroke-dasharray="188.50 400" stroke-dashoffset="0"/>'+
+     '<circle cx="330" cy="110" r="30" stroke="#22404F" stroke-dasharray="147.03 400" stroke-dashoffset="-41.47"/>'+
+     '<circle cx="330" cy="110" r="30" stroke="#3C6076" stroke-dasharray="90.48 400" stroke-dashoffset="-98.02"/>'+
+     '<circle cx="330" cy="110" r="30" stroke="#C9A227" stroke-dasharray="67.86 400" stroke-dashoffset="-120.64"/>'+
+     '<circle cx="330" cy="110" r="30" stroke="#8C8475" stroke-dasharray="33.93 400" stroke-dashoffset="-154.57"/></g>'+
+   '<text x="120" y="196" font-size="13" fill="#3A372F" text-anchor="middle" font-weight="600">1995</text>'+
+   '<text x="330" y="196" font-size="13" fill="#3A372F" text-anchor="middle" font-weight="600">2025</text>'+
+   '<g font-size="11" fill="#3A372F">'+
+     '<rect x="50" y="216" width="11" height="11" fill="#A8412F"/><text x="66" y="226">Food</text>'+
+     '<rect x="108" y="216" width="11" height="11" fill="#22404F"/><text x="124" y="226">Housing</text>'+
+     '<rect x="185" y="216" width="11" height="11" fill="#3C6076"/><text x="201" y="226">Transport</text>'+
+     '<rect x="269" y="216" width="11" height="11" fill="#C9A227"/><text x="285" y="226">Education</text>'+
+     '<rect x="354" y="216" width="11" height="11" fill="#8C8475"/><text x="370" y="226">Other</text></g>'+
+   '</svg>'+
+   '<table style="margin-top:10px;"><tr><th>%</th><th>Food</th><th>Housing</th><th>Transport</th><th>Education</th><th>Other</th></tr>'+
+   '<tr><td>1995</td><td>30</td><td>25</td><td>15</td><td>12</td><td>18</td></tr>'+
+   '<tr><td>2025</td><td>22</td><td>30</td><td>12</td><td>18</td><td>18</td></tr></table>',
+ toi:"Summarise the information by selecting and reporting the main features, and make comparisons where relevant.（「変化した項目」と「変化しなかった項目」を分けてから開く）",
+ ans:[
+  {l:"考え方",b:"2枚の円グラフは「<em>どれが最大か</em>が入れ替わったか」「<em>最も動いた項目</em>はどれか」「<em>動かなかった項目</em>はどれか」の3点で整理する。項目を1つずつ順番に読むと比較にならない。"},
+  {l:"Overview",b:"<span class=\"model\">Overall, housing replaced food as the largest single item of household expenditure over the three decades. Spending on education rose noticeably, whereas the proportion allocated to food and transport declined.</span>"},
+  {l:"Body 1（増）",b:"<span class=\"model\">Housing accounted for a quarter of all spending in 1995 but had risen to 30% by 2025, making it the biggest category. Education showed the sharpest proportional increase, climbing by half from 12% to 18%.</span>"},
+  {l:"Body 2（減・不変）",b:"<span class=\"model\">Conversely, the share spent on food fell from 30% to 22%, and transport dipped slightly from 15% to 12%. The remaining expenditure, grouped as 'other', was unchanged at 18% in both years.</span>"},
+  {l:"割合特有の表現",b:"<code>account for</code> ／ <code>make up</code> ／ <code>the share allocated to</code> ／ <code>a quarter / a fifth of</code> ／ <code>remained unchanged at</code>"},
+  {l:"減点ポイント",kekka:true,b:"円グラフは<em>割合</em>なので、×「食費が減った（金額）」ではなく○「食費<em>の占める割合</em>が下がった」。<code>the proportion of</code> を必ず入れる。"}
+ ]},
+{id:"T1-4",theme:"プロセス図（ペットボトルのリサイクル）",tag:"process diagram｜受動態・現在形",
+ setrei:"The diagram below shows the process by which used plastic bottles are recycled into new products.",
+ fig:'<svg viewBox="0 0 470 190" width="100%" style="max-width:470px;" role="img" aria-label="使用済みペットボトルが回収・選別・粉砕・洗浄・溶融され新製品になる工程図">'+
+   '<g font-size="11" fill="#1C1A16" text-anchor="middle">'+
+     '<rect x="8" y="20" width="88" height="46" fill="#FBF9F3" stroke="#22404F"/><text x="52" y="41">1. Collection</text><text x="52" y="56">(kerbside bins)</text>'+
+     '<rect x="128" y="20" width="88" height="46" fill="#FBF9F3" stroke="#22404F"/><text x="172" y="41">2. Sorting</text><text x="172" y="56">by colour</text>'+
+     '<rect x="248" y="20" width="88" height="46" fill="#FBF9F3" stroke="#22404F"/><text x="292" y="41">3. Shredding</text><text x="292" y="56">into flakes</text>'+
+     '<rect x="368" y="20" width="88" height="46" fill="#FBF9F3" stroke="#22404F"/><text x="412" y="41">4. Washing</text><text x="412" y="56">&amp; drying</text>'+
+     '<rect x="368" y="118" width="88" height="46" fill="#FBF9F3" stroke="#22404F"/><text x="412" y="139">5. Melting</text><text x="412" y="154">into pellets</text>'+
+     '<rect x="248" y="118" width="88" height="46" fill="#FBF9F3" stroke="#22404F"/><text x="292" y="139">6. Moulding</text><text x="292" y="154">new products</text>'+
+     '<rect x="108" y="118" width="108" height="46" fill="#ECE7DA" stroke="#A8412F"/><text x="162" y="139">Bottles, fabric,</text><text x="162" y="154">packaging</text></g>'+
+   '<g stroke="#3A372F" stroke-width="1.4" fill="none" marker-end="url(#ah)">'+
+     '<line x1="96" y1="43" x2="124" y2="43"/><line x1="216" y1="43" x2="244" y2="43"/><line x1="336" y1="43" x2="364" y2="43"/>'+
+     '<line x1="412" y1="66" x2="412" y2="114"/><line x1="368" y1="141" x2="340" y2="141"/><line x1="248" y1="141" x2="220" y2="141"/></g>'+
+   '<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">'+
+     '<path d="M0,0 L8,4 L0,8 z" fill="#3A372F"/></marker></defs>'+
+   '</svg>',
+ toi:"Summarise the information by selecting and reporting the main features. Write at least 150 words.（Overview に何を書くか決めてから開く）",
+ ans:[
+  {l:"Overview",b:"プロセス図の Overview は「<em>段階の数</em>」と「<em>始点と終点</em>」、そして<em>循環か直線か</em>。<span class=\"model\">Overall, the process consists of six main stages, beginning with the collection of used bottles and ending with the manufacture of new goods. It is a cyclical process, since the products themselves can re-enter the system.</span>"},
+  {l:"時制と態",b:"<em>受動態の現在形</em>で統一。The bottles <code>are collected</code> / <code>are sorted</code> / <code>are shredded</code>。※動作主（誰が）は書かない。"},
+  {l:"Body 1",b:"<span class=\"model\">At the first stage, used plastic bottles are collected from household kerbside bins. They are then transported to a facility where they are sorted by colour, before being shredded into small flakes.</span>"},
+  {l:"Body 2",b:"<span class=\"model\">Once shredded, the flakes are washed and dried to remove any remaining residue. In the fifth stage, they are melted down and formed into pellets, which are subsequently moulded into new items such as bottles, fabric and packaging.</span>"},
+  {l:"順序の表現",b:"<code>At the first stage,</code> / <code>Following this,</code> / <code>Once … has been -ed,</code> / <code>Subsequently,</code> / <code>In the final stage,</code>　※Firstly, Secondly… だけで6段階を書かない。"},
+  {l:"減点ポイント",kekka:true,b:"①能動態と受動態が混ざる ②図にない説明（環境に良い、など<em>意見</em>）を足す ③段階を飛ばす — プロセス図は<em>全段階を漏れなく</em>書くのが Task Achievement。"}
+ ]}
+];
+
+/* ===== Speaking 演習 ===== */
+var SPEAK_ALL=[
+{id:"S-1",hot:true,theme:"Part 1｜Where are you from?",tag:"Part 1｜1問20〜30秒",
+ setrei:"試験は <b>11〜14分</b>。Part 1（4〜5分）は身元確認のあと、<b>出身地・住まい・勉強／仕事</b>から必ず聞かれる。",
+ toi:"Let's talk about your hometown. Where are you from, and what do you like about it?",
+ ans:[
+  {l:"長さの基準",b:"1文で止めない、3文以上話し続けない。<em>2〜3文（20〜30秒）</em>がちょうどよい。短すぎると Fluency が伸びず、長すぎると次の質問が減る。"},
+  {l:"型",b:"<em>①直接答える → ②理由 → ③具体例か対比</em>。この3拍を全質問で回す。"},
+  {l:"モデル",b:"<span class=\"model\">I'm from Kyoto, in the western part of Japan. What I like most about it is that it manages to be a big city and yet still feel calm — there are temples and small rivers right in the middle of it. That said, it does get extremely crowded with tourists in spring.</span>"},
+  {l:"使った表現",b:"<code>What I like most about it is that …</code>（強調構文で1点）／<code>manages to … and yet still …</code>／<code>That said,</code>（軽い逆接）"},
+  {l:"注意",kekka:true,b:"Part 1 で<em>暗記した長文</em>を話すと、試験官には即座に分かり Fluency で減点される。準備するのは<em>ネタと語彙</em>で、文章ではない。"}
+ ]},
+{id:"S-2",hot:true,theme:"Part 1｜Do you work or are you a student?",tag:"Part 1｜自分の学年を英語で",
+ setrei:"高校生は必ず聞かれる定番。<b>日本の学年をそのまま訳さない</b>のがポイント。",
+ toi:"Do you work or are you a student? / What subject do you enjoy most, and why?",
+ ans:[
+  {l:"学年の言い方",b:"「高2」は <code>I'm in my second year of high school</code> または <code>I'm sixteen, so I've got another year and a half at school</code>。×I'm a high school 2nd grader は通じない。"},
+  {l:"モデル",b:"<span class=\"model\">I'm still at school — I'm in my second year of high school. My favourite subject is probably world history, mainly because it's less about memorising dates than about working out why things happened. Last term we compared two accounts of the same war, and I found that genuinely fascinating.</span>"},
+  {l:"点になる文法",b:"<code>less about A than about B</code>（比較）／<code>working out why …</code>（間接疑問）／<code>I found that genuinely fascinating</code>（find ＋ O ＋ C）"},
+  {l:"苦手科目を聞かれたら",b:"<code>I struggle with maths, to be honest, but I'm slowly getting the hang of it.</code>　※<em>正直に答えてよい</em>。内容の良し悪しは採点されない。"},
+  {l:"留学の話につなげる",b:"<code>I'm hoping to study abroad after I graduate, so I'm putting a lot of time into English at the moment.</code>"}
+ ]},
+{id:"S-3",theme:"Part 1｜答えが思いつかないとき",tag:"Part 1｜沈黙対策",
+ setrei:"Part 1 は身近な話題（天気・料理・写真・公共交通など）が<b>予告なく</b>来る。知らない話題でも<b>沈黙しない</b>技術が要る。",
+ toi:"Do you prefer to send letters or emails? / How often do you look at the sky?（このような「考えたこともない」質問への対処）",
+ ans:[
+  {l:"考える時間を作る",b:"<code>That's an interesting question — I've never really thought about it.</code>／<code>Let me think for a second.</code>　※<em>1回だけ</em>使う。毎回使うと定型と見なされる。"},
+  {l:"正直に幅を持たせる",b:"<code>To be honest, I don't do it very often, but when I do, …</code>／<code>It depends, really. If …, then …</code>"},
+  {l:"モデル",b:"<span class=\"model\">To be honest, hardly ever — I probably send one letter a year, at New Year. Emails are just far quicker. That said, there's something about receiving a handwritten card that an email can't quite match.</span>"},
+  {l:"避けること",kekka:true,b:"×<code>I don't know.</code> で終える／×日本語で考え込んで<em>5秒以上の沈黙</em>。内容が薄くても<em>英語が途切れない</em>ほうが Fluency は高い。"},
+  {l:"埋め言葉",b:"<code>Well, …</code> <code>Actually, …</code> <code>I suppose …</code> は自然。<em>Ah… eeto…</em> のような日本語のつなぎは避ける。"}
+ ]},
+{id:"S-4",hot:true,theme:"Part 2｜人物を描写する（cue card）",tag:"Part 2｜準備1分・話す1〜2分",
+ setrei:"カードを渡され、<b>準備1分（メモ可）→ 1〜2分話す</b>。試験官は途中で止めない。<b>2分話しきる</b>ことが目標。",
+ toi:"Describe a person who has influenced you.<br>You should say: who this person is / how you know them / what they have done / and explain why they have influenced you.",
+ ans:[
+  {l:"1分の使い方",b:"文章を書かない。<em>キーワードを4つ</em>（4つの箇条書きに1語ずつ）＋<em>具体的な出来事を1つ</em>だけメモする。"},
+  {l:"時間配分",b:"who 15秒 → how 15秒 → what 30秒 → <em>why に45秒以上</em>。最後の explain が最も配点が重い。"},
+  {l:"モデル冒頭",b:"<span class=\"model\">The person I'd like to talk about is my English teacher from junior high, Ms Tanaka. I first met her when I was thirteen and, frankly, I was terrible at English at the time.</span>"},
+  {l:"モデル終盤",b:"<span class=\"model\">The reason she's had such a lasting influence on me is that she never once made me feel stupid for getting things wrong. Looking back, that's probably why I'm still studying English now — and why I'm even considering going abroad for university.</span>"},
+  {l:"時間が余ったら",b:"<code>I should probably also mention that …</code>／<code>Looking back, …</code>／<code>If I hadn't met her, I don't think I would have …</code>（仮定法は文法点が大きい）"},
+  {l:"注意",kekka:true,b:"4つの箇条書きは<em>順番どおり</em>でなくてよいが、<em>全部触れる</em>。1分で話し終えてしまうのが最も多い失点。"}
+ ]},
+{id:"S-5",hot:true,theme:"Part 2｜物・場所を描写する",tag:"Part 2｜過去形と現在形の混在",
+ setrei:"物・場所系は「<b>いつ・どこで・どんな見た目か・なぜ大切か</b>」を伸ばす。",
+ toi:"Describe a place you have visited that you would recommend to others.<br>You should say: where it is / when you went there / what you did there / and explain why you would recommend it.",
+ ans:[
+  {l:"構成",b:"<em>導入1文 → 場所の描写 → その時の出来事（過去形）→ 推薦理由（現在形・比較）</em>。時制の切り替えが Grammatical Range の見せ場。"},
+  {l:"描写の語彙",b:"<code>tucked away in</code> ひっそりとある／<code>within walking distance of</code>／<code>bustling</code> にぎやかな ⇔ <code>tranquil</code> 静かな／<code>it's well worth a visit</code>"},
+  {l:"モデル",b:"<span class=\"model\">I'd like to describe a small island called Naoshima, which is tucked away in the Seto Inland Sea. I went there with my family two summers ago, mainly because my mother wanted to see the art museums. We spent the whole day cycling between them, and by the evening we were exhausted but completely happy.</span>"},
+  {l:"推薦理由",b:"<span class=\"model\">The reason I'd recommend it is that it isn't the obvious choice. Most visitors to Japan head straight for Tokyo or Kyoto, whereas Naoshima gives you something far quieter — and, in my opinion, far more memorable.</span>"},
+  {l:"フォローアップ",b:"Part 2 の直後に <code>Would you go there again?</code> のような短い質問が1つ来る。<em>短く（1〜2文）</em>答えて Part 3 に進む。"}
+ ]},
+{id:"S-6",theme:"Part 2｜経験を語る（時制の管理）",tag:"Part 2｜過去形の精度",
+ setrei:"経験系は<b>過去形の正確さ</b>がそのまま Grammatical Accuracy の点になる。日本語話者が最も崩れるところ。",
+ toi:"Describe a time when you had to learn something new.<br>You should say: what it was / why you had to learn it / how you learned it / and explain how you felt about it.",
+ ans:[
+  {l:"時制の原則",b:"物語の本体は<em>過去形</em>、それより前の出来事は<em>過去完了</em>、今の気持ちは<em>現在形</em>。<code>I had never used a spreadsheet before, so at first I struggled. Now I use one almost every week.</code>"},
+  {l:"モデル",b:"<span class=\"model\">The thing I had to learn was how to give a presentation in English. Our school entered a speech contest last autumn, and my teacher put my name down without asking me first. I remember being genuinely terrified.</span>"},
+  {l:"過程を語る",b:"<span class=\"model\">I practised in front of a mirror every night for about three weeks, and I recorded myself on my phone so that I could hear where I was rushing. Gradually it started to feel less unnatural.</span>"},
+  {l:"感情の語彙",b:"<code>terrified</code> / <code>daunting</code> 気後れする / <code>relieved</code> ほっとした / <code>it was a steep learning curve</code> / <code>in hindsight</code> 今にして思えば"},
+  {l:"注意",kekka:true,b:"×<code>Yesterday I have gone …</code>（過去の時点＋現在完了は不可）。<em>過去の一点を示す語（last year, when I was 14）があれば必ず過去形</em>。"}
+ ]},
+{id:"S-7",hot:true,theme:"Part 3｜抽象的な議論に答える",tag:"Part 3｜4〜5分・最も難度が高い",
+ setrei:"Part 3 は Part 2 のテーマを<b>社会一般に広げた</b>議論。<b>自分の話ではなく一般論</b>で答える。ここでバンドが決まる。",
+ toi:"Do you think young people today have enough role models?（Part 2 の「影響を受けた人」からの発展）",
+ ans:[
+  {l:"型",b:"<em>①立場 → ②理由 → ③具体例 → ④反対側にも触れる</em>。Part 1 より1段深く、<em>40〜60秒</em>話す。"},
+  {l:"一般論の主語",b:"<code>I think most young people …</code> / <code>There's a tendency for teenagers to …</code> / <code>Generally speaking, …</code>　※I の話に戻さない。"},
+  {l:"モデル",b:"<span class=\"model\">I'd say they have plenty of people to look up to, but not necessarily the right ones. Social media means that anyone with a large following can become a role model overnight, regardless of whether they've actually achieved anything. Twenty or thirty years ago, young people probably looked up to athletes or scientists, whereas now it's just as likely to be an influencer.</span>"},
+  {l:"反対側に触れる",b:"<span class=\"model\">Having said that, I don't think it's entirely negative — it does at least mean that role models are far more diverse than they used to be.</span>"},
+  {l:"点になる表現",b:"<code>not necessarily</code>／<code>regardless of whether</code>／<code>it's just as likely to be</code>／<code>Having said that</code>／<code>tend to</code>"}
+ ]},
+{id:"S-8",theme:"Part 3｜比較・変化を語る",tag:"Part 3｜過去と現在の対比",
+ setrei:"Part 3 では「<b>昔と今でどう変わったか</b>」「<b>将来どうなるか</b>」が定番。<b>時制を使い分けられるか</b>が試されている。",
+ toi:"How has the way people communicate changed over the past twenty years?",
+ ans:[
+  {l:"時制の設計",b:"昔＝<em>used to / would</em>、今＝<em>現在形・現在完了</em>、未来＝<em>is likely to / will probably</em>。3つを1つの答えに入れると Grammatical Range が上がる。"},
+  {l:"モデル",b:"<span class=\"model\">It's changed almost beyond recognition, I'd say. People used to write letters or ring each other on a landline, which meant that conversations were fewer but probably longer. Now most of us communicate in short bursts throughout the day — a message here, a voice note there.</span>"},
+  {l:"将来予測",b:"<span class=\"model\">Looking ahead, I imagine translation technology will make language less of a barrier, though I doubt it will ever fully replace learning a language yourself.</span>"},
+  {l:"比較の表現",b:"<code>beyond recognition</code>／<code>far more … than they used to be</code>／<code>whereas</code>／<code>there's been a shift towards</code>／<code>if anything</code>"},
+  {l:"注意",kekka:true,b:"「変わった」を <code>change</code> だけで通さない。<code>shift / evolve / transform / decline</code> を混ぜる。"}
+ ]},
+{id:"S-9",theme:"Part 3｜賛否を求められたら",tag:"Part 3｜Writing Task 2 と同じ論法",
+ setrei:"Part 3 の意見質問は <b>Writing Task 2 と同じ論理</b>。ただし<b>口語なので短く</b>、書き言葉のつなぎ語は使わない。",
+ toi:"Some people say governments should pay for university education. Do you agree?",
+ ans:[
+  {l:"書き言葉を持ち込まない",b:"×<code>Firstly, … Moreover, … In conclusion, …</code> を話す → 不自然。○<code>Well, the main thing is … / Another thing is … / So on balance, …</code>"},
+  {l:"モデル",b:"<span class=\"model\">On balance, yes, though with conditions. The main argument for it is that if higher education is free, talented students from poorer families aren't shut out of it — and society gets the benefit of their skills. The obvious counter-argument is cost: someone has to pay, and that ends up being the taxpayer.</span>"},
+  {l:"着地",b:"<span class=\"model\">So personally I'd rather see a system where fees are means-tested than one that's completely free for everyone.</span>"},
+  {l:"点になる表現",b:"<code>On balance</code>／<code>The main argument for … is</code>／<code>The obvious counter-argument is</code>／<code>I'd rather see A than B</code>／<code>means-tested</code>"},
+  {l:"分からない話題なら",b:"<code>I'm not particularly well informed about this, but my instinct would be that …</code>　※<em>知識は採点対象ではない</em>。英語だけが採点される。"}
+ ]},
+{id:"S-10",theme:"採点基準4項目を自分で使う",tag:"Speaking｜自己採点の視点",
+ setrei:"Speaking は <b>Fluency and Coherence / Lexical Resource / Grammatical Range and Accuracy / Pronunciation</b> の4項目、各25%。録音を聞き返すときはこの順で確認する。",
+ toi:"自分の録音を聞き返すとき、何を4つチェックすればよいか？",
+ ans:[
+  {l:"Fluency",b:"<em>言葉を探して止まる回数</em>と、<em>言い直しの回数</em>。ゆっくりでも止まらなければ高い。速さは点にならない。"},
+  {l:"Lexical Resource",b:"同じ語を何回使ったか。<code>good / bad / very / thing / a lot of</code> が3回以上出たら言い換えの余地あり。<em>言い換えられずに説明で逃げた</em>回数も数える。"},
+  {l:"Grammar",b:"①<em>複文</em>（because / although / which / if）を使えたか ②三単現の s と時制の一致 ③<em>仮定法・関係詞</em>が1回でも出たか。"},
+  {l:"Pronunciation",b:"個々の音より <em>強勢とリズム</em>。重要語を強く、機能語を弱く。<em>語尾（-s, -ed）を落としていないか</em>は文法点にも直結する。"},
+  {l:"練習法",kekka:true,b:"同じ質問を<em>3回</em>録音する。1回目＝内容を出す／2回目＝語彙を入れ替える／3回目＝止まらず通す。1回で完璧を狙わない。"}
+ ]},
+{id:"S-11",theme:"言い換え（paraphrase）の訓練",tag:"Speaking・Writing 共通",
+ setrei:"Lexical Resource の中身は「難単語を知っているか」ではなく「<b>同じ内容を別の言い方でも言えるか</b>」。",
+ toi:"次を2通りずつ言い換えよ：①very important ②a lot of people ③I like it ④it's bad for health ⑤in the future",
+ ans:[
+  {l:"① very important",b:"<code>crucial</code> / <code>plays a vital role</code> / <code>of paramount importance</code>（硬め）"},
+  {l:"② a lot of people",b:"<code>a significant proportion of the population</code> / <code>a great many people</code> / <code>the majority of …</code>"},
+  {l:"③ I like it",b:"<code>I'm really into it</code> / <code>I've always been drawn to it</code> / <code>It appeals to me because …</code>"},
+  {l:"④ bad for health",b:"<code>detrimental to health</code> / <code>poses a serious health risk</code> / <code>takes a toll on the body</code>"},
+  {l:"⑤ in the future",b:"<code>in the years to come</code> / <code>going forward</code> / <code>in the foreseeable future</code>"},
+  {l:"やり方",kekka:true,b:"新しい単語を1つ覚えるより、<em>持っている表現を1つ増やす</em>ほうが速い。語彙タブの1カードにつき<em>言い換えを1つ</em>自分で足していく。"}
+ ]},
+{id:"S-12",theme:"試験当日の流れと心構え",tag:"Speaking｜11〜14分",
+ setrei:"Speaking は<b>試験官と1対1</b>（対面またはビデオ通話）。録音されている。Writing・Reading・Listening と<b>別日になることもある</b>。",
+ toi:"当日、何が起き、何をすればよいか？",
+ ans:[
+  {l:"流れ",b:"①身分証確認・名前を聞かれる（<em>採点対象外</em>）→ ②Part 1（4〜5分）→ ③Part 2（準備1分＋1〜2分）→ ④Part 3（4〜5分）→ 終了。"},
+  {l:"聞き取れなかったら",b:"<code>Sorry, could you repeat that?</code> は<em>減点にならない</em>。Part 1・3 では言い換えも頼める。ただし Part 2 のカードは読み上げてもらえない。"},
+  {l:"やってはいけない",kekka:true,b:"①暗記した答えを流す ②難しい単語を無理に使って誤用する ③試験官の反応を気にして途中で止まる — <em>試験官は無表情でも普通</em>。"},
+  {l:"服装・持ち物",b:"服装は自由。<em>身分証（パスポート等・申込時と同一のもの）</em>は必須。Part 2 用の<em>鉛筆とメモ用紙は会場で配られる</em>。"},
+  {l:"直前にやること",b:"当日朝に<em>英語で10分声を出す</em>。無音のまま試験に入ると最初の1〜2分の Fluency が落ちる。"}
+ ]}
+];
+
+/* ===== Reading / Listening 演習 ===== */
+var RL_ALL=[
+{id:"R-1",hot:true,theme:"True / False / Not Given",tag:"Reading｜最大の失点源",
+ setrei:"本文の記述と選択肢を照合する形式。<b>Not Given の判定</b>で崩れる人が最も多い。",
+ toi:"True / False / Not Given をどう切り分けるか。手順を言え。",
+ ans:[
+  {l:"定義",b:"<em>True</em>＝本文が同じことを述べている／<em>False</em>＝本文が<em>逆のこと</em>を述べている／<em>Not Given</em>＝本文が<em>その点について何も言っていない</em>。"},
+  {l:"決定的な違い",b:"False は「本文に<em>矛盾する記述がある</em>」。Not Given は「<em>記述そのものがない</em>」。<em>「たぶん違うと思う」は False ではなく Not Given</em>。"},
+  {l:"手順",b:"①設問文の<em>キーワード</em>（固有名詞・数字・特殊語）を丸で囲む → ②本文で該当箇所を探す → ③<em>その1〜2文だけ</em>を精読して照合 → ④矛盾がなければ Not Given を疑う。"},
+  {l:"順序のルール",b:"T/F/NG は<em>本文の順番どおり</em>に出題される。Q5 の答えが見つかったら、Q6 は<em>その先</em>を探す。戻らない。"},
+  {l:"引っかけ語",kekka:true,b:"設問に <code>all / only / never / the first</code> などの<em>限定語</em>があれば要注意。本文が <code>many</code> なのに設問が <code>all</code> なら <em>False</em>。"},
+  {l:"注意",b:"<em>自分の常識で判断しない</em>。「常識的に正しい」でも本文になければ Not Given。"}
+ ]},
+{id:"R-2",theme:"Yes / No / Not Given との違い",tag:"Reading｜混同注意",
+ setrei:"見た目は T/F/NG とそっくりだが、<b>問われている対象が違う</b>。",
+ toi:"True/False/Not Given と Yes/No/Not Given は何が違うか。",
+ ans:[
+  {l:"対象の違い",b:"<em>T/F/NG</em>＝本文の<em>事実</em>と合うか。<em>Y/N/NG</em>＝本文の筆者の<em>主張・意見</em>と合うか。"},
+  {l:"出やすい本文",b:"Y/N/NG は<em>論説文</em>（筆者の意見が強い文章）で出る。<code>argues / claims / suggests / it is regrettable that</code> のような語がヒント。"},
+  {l:"解き方",b:"筆者の<em>立場を示す語</em>（形容詞・副詞・助動詞）に注目。<code>surprisingly / unfortunately / should / undoubtedly</code> が筆者の評価を運ぶ。"},
+  {l:"解答の書き方",kekka:true,b:"<em>指示どおりの語で書く</em>。Y/N/NG の問題に True と書くと<em>不正解</em>。逆も同じ。"},
+  {l:"共通ルール",b:"どちらも<em>3択のうち必ずどれか</em>。空欄にしない。分からなければ Not Given を選ぶより、<em>照合しなおしてから</em>決める。"}
+ ]},
+{id:"R-3",hot:true,theme:"Matching Headings（見出し選択）",tag:"Reading｜時間を食う形式",
+ setrei:"各段落に見出しを付ける形式。見出しの数が段落数より<b>多い</b>（使わない見出しがある）。",
+ toi:"段落 A〜G に見出し i〜x を付ける。どう進めるか。",
+ ans:[
+  {l:"順番",b:"<em>見出しを先に全部読む</em>。そのあと段落を読む。段落を読んでから見出しを探すと、毎回リストを読み直すことになり時間が倍かかる。"},
+  {l:"読む場所",b:"各段落の<em>1文目と最終文</em>をまず読む。それで決まらない段落だけ全文を読む。"},
+  {l:"見出しの性質",b:"見出しは段落の<em>主題（全体）</em>。段落内の<em>一例</em>や<em>一つの数字</em>に対応する見出しは<em>ひっかけ</em>。"},
+  {l:"進め方",b:"<em>自信のある段落から</em>埋める。決まった見出しは<em>消す</em>。残りの選択肢が減ると難問が解きやすくなる。"},
+  {l:"順番のルール",kekka:true,b:"Matching Headings は<em>本文順に並ばない</em>。T/F/NG と違い、行ったり来たりしてよい。"},
+  {l:"時間管理",b:"1パッセージ<em>20分</em>。Matching Headings で10分を超えたら、残りを埋めて次の設問に移る。<em>1問も落とせない形式ではない</em>。"}
+ ]},
+{id:"R-4",hot:true,theme:"Summary / Sentence Completion（語数制限）",tag:"Reading｜ケアレスミス最多",
+ setrei:"本文の語を使って空欄を埋める形式。指示に <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> のような語数制限がある。",
+ toi:"語数制限つき記述問題で、点を落とさないための鉄則は。",
+ ans:[
+  {l:"鉄則1",b:"<em>指示の語数を必ず読む</em>。ONE WORD ONLY なのに2語書けば、内容が正しくても<em>不正解</em>。"},
+  {l:"鉄則2",b:"<em>本文の語をそのまま写す</em>。自分の言葉に言い換えると不正解。品詞を変えるのも不可（本文が <code>growth</code> なら <code>grow</code> は不可）。"},
+  {l:"語数の数え方",b:"ハイフン語（<code>well-known</code>）は<em>1語</em>。冠詞（a / the）も<em>1語に数える</em>ので、必要でなければ入れない。"},
+  {l:"解き方",b:"空欄の<em>前後の品詞</em>から答えの形を予測する（冠詞の後なら名詞、be動詞の後なら形容詞か -ing）。予測してから本文を探す。"},
+  {l:"注意",kekka:true,b:"Summary は<em>本文の一部</em>だけを要約していることが多い。まず<em>どの段落の要約か</em>を特定してから空欄に入る。"},
+  {l:"スペル",b:"<em>綴りミスは不正解</em>。本文にある語なので、写し間違いをしないこと。単数・複数も本文どおり。"}
+ ]},
+{id:"R-5",theme:"Reading の時間配分",tag:"Reading｜60分・3パッセージ・40問",
+ setrei:"Reading は <b>60分で40問</b>。Listening と違い<b>解答用紙への転記時間はない</b>（紙の試験）。",
+ toi:"60分をどう割るか。時間が足りないときどうするか。",
+ ans:[
+  {l:"基本配分",b:"Passage 1 に<em>17分</em>、Passage 2 に<em>20分</em>、Passage 3 に<em>23分</em>。後ろほど難しいので<em>均等ではなく後ろ厚く</em>。"},
+  {l:"転記",b:"紙の試験は<em>解答用紙に直接書く</em>か、書き写す時間を<em>自分の60分の中に含める</em>。問題用紙にだけ書いて時間切れは致命傷。"},
+  {l:"1問に固執しない",b:"<em>90秒</em>で決まらない問題は仮の答えを書いて印をつけ、次へ。全部解いてから戻る。"},
+  {l:"精読しない",b:"最初に本文を全部読まない。<em>設問を読む → 該当箇所を探す → その周辺だけ精読</em>。"},
+  {l:"空欄を作らない",kekka:true,b:"<em>減点はない</em>。分からなくても必ず何か書く。T/F/NG は3択、選択問題は4択なので当たる可能性がある。"},
+  {l:"バンドの目安",b:"Academic Reading は<em>おおよそ</em> 23問正解＝6.0／26〜27問＝6.5／30問＝7.0／35問＝8.0（回ごとに変動する<em>目安</em>）。"}
+ ]},
+{id:"R-6",theme:"Matching Features / Information",tag:"Reading｜研究者名・段落の照合",
+ setrei:"「この主張は誰のものか」「この情報はどの段落にあるか」を照合する形式。",
+ toi:"Matching Features（人名と主張）と Matching Information（段落特定）の解き方。",
+ ans:[
+  {l:"Features の解き方",b:"本文で<em>人名・年号を先に丸で囲む</em>。そのあと各人名の周辺だけを読む。設問リストから探すと本文を何周もすることになる。"},
+  {l:"繰り返しの可否",b:"指示に <code>NB You may use any letter more than once</code> とあれば<em>同じ選択肢を複数回使える</em>。この一行を見落とすと詰む。"},
+  {l:"Information の解き方",b:"<em>段落を特定する</em>形式。段落は本文順に並ばない。<em>数字・固有名詞・具体例</em>など目に付く語を手がかりに走査する。"},
+  {l:"時間の使い方",kekka:true,b:"Matching Information は<em>最も時間を食う</em>形式。同じパッセージの他の設問を<em>先に解いて本文の地図を作ってから</em>取りかかる。"},
+  {l:"注意",b:"設問文は本文の<em>言い換え</em>になっている。同じ語を探すのではなく<em>同じ意味</em>を探す。語彙タブの言い換え力がそのまま効く。"}
+ ]},
+{id:"L-1",hot:true,theme:"Listening Part 1（フォーム記入）",tag:"Listening｜取りこぼし厳禁",
+ setrei:"Part 1 は<b>日常的な2人の会話</b>（予約・申込など）。<b>最も易しく、満点を取る前提</b>の部分。",
+ toi:"Part 1 で確実に取るために何を準備するか。",
+ ans:[
+  {l:"聞く前に",b:"設問を読む時間に<em>空欄の品詞と種類</em>を予測する。名前なら綴り、日付なら曜日、金額なら通貨記号。"},
+  {l:"綴り",b:"名前・地名は<em>1文字ずつ読み上げられる</em>。紛らわしい音を事前に固めておく：<em>m/n、b/v、a/e/i、g/j、s/f</em>。"},
+  {l:"数字",b:"<em>13 と 30</em>（強勢の位置が違う）、<em>double 4</em>＝44、<em>oh</em>＝0、<em>a hundred and fifty</em>＝150。"},
+  {l:"言い直し",kekka:true,b:"話者は必ず<em>訂正</em>する：<code>It's 25 Oak Street — sorry, no, 25 Oak <em>Road</em>.</code>　→ <em>後に言ったほうが答え</em>。最初の語を書いて安心しない。"},
+  {l:"書き方",b:"指示の語数を守る。<em>大文字・小文字は不問</em>だが、綴りミス・単複ミスは不正解。日付は <code>12 May</code> でも <code>May 12</code> でもよい。"},
+  {l:"転記",b:"紙の試験は最後に<em>10分の転記時間</em>がある（コンピュータ受験は約2分の見直し）。Reading と違いここは確保されている。"}
+ ]},
+{id:"L-2",theme:"Listening｜地図・図のラベリング",tag:"Listening｜方向表現",
+ setrei:"地図や見取り図に名称を入れる形式。<b>方向の語彙</b>を知らないと音が聞こえても解けない。",
+ toi:"地図問題で必要な表現を挙げよ。",
+ ans:[
+  {l:"起点",b:"<code>You're standing at the main entrance</code> — <em>現在地と向きを必ず確認</em>してから聞く。"},
+  {l:"進む",b:"<code>go straight ahead</code> / <code>head along the corridor</code> / <code>follow the path round</code> / <code>take the second turning on your left</code>"},
+  {l:"位置",b:"<code>opposite</code> 向かい／<code>next to / adjacent to</code> 隣／<code>between A and B</code>／<code>at the far end of</code> 突き当たり／<code>on your right-hand side</code>"},
+  {l:"上下・囲み",b:"<code>on the ground floor</code>（英：1階）／<code>the first floor</code>（英：2階）／<code>surrounded by</code>／<code>just past the …</code> 〜を過ぎたところ"},
+  {l:"解き方",kekka:true,b:"<em>指でなぞりながら聞く</em>。話者の移動と自分の指を同期させる。1つ聞き逃したら<em>その場所は捨てて次の目印に飛ぶ</em>。"},
+  {l:"注意",b:"選択肢が地図上の記号（A〜H）の場合、<em>使わない記号がある</em>。全部使おうとしない。"}
+ ]},
+{id:"L-3",hot:true,theme:"Listening｜言い換えを聞き取る",tag:"Listening｜Part 2・3 の壁",
+ setrei:"設問に出てくる語は、音声では<b>別の語で言われる</b>。同じ語が聞こえるのは<b>ひっかけ</b>のことが多い。",
+ toi:"設問 <span class=\"en\">The student found the reading list <b>too long</b>.</span> — 音声では何と言われるか。",
+ ans:[
+  {l:"想定される音声",b:"<span class=\"model\">\"To be honest, I was a bit overwhelmed by the number of titles — I don't think I'll get through even half of them.\"</span>　※<em>long という語は出てこない</em>。"},
+  {l:"原則",b:"設問と<em>同じ語</em>が聞こえたら、まず<em>ひっかけを疑う</em>。正解は<em>言い換えられた箇所</em>にあることが多い。"},
+  {l:"典型的な言い換え",b:"expensive → <code>it costs a fortune</code>／difficult → <code>I struggled with it</code>／useful → <code>it came in handy</code>／many → <code>a fair number of</code>"},
+  {l:"否定の合図",kekka:true,b:"<code>Actually, …</code> <code>Mind you, …</code> <code>Although I did …</code> <code>I thought … but in fact …</code> の後に<em>本当の答え</em>が来る。前半だけ聞いて選ばない。"},
+  {l:"練習法",b:"スクリプトを見ながら、<em>設問の語</em>と<em>音声の語</em>を線で結ぶ。この作業が Listening と Reading の両方を伸ばす。"},
+  {l:"バンドの目安",b:"Listening は<em>おおよそ</em> 23問正解＝6.0／26問＝6.5／30問＝7.0／35問＝8.0（回ごとに変動する<em>目安</em>）。"}
+ ]},
+{id:"L-4",theme:"Listening Part 4（講義）",tag:"Listening｜最難関・独話",
+ setrei:"Part 4 は<b>大学の講義の独話</b>。会話ではないので<b>言い直しや確認が入らない</b>。一度逃すと戻れない。",
+ toi:"Part 4 を落とさないためにどうするか。",
+ ans:[
+  {l:"設問読みに全力",b:"Part 4 は<em>途中で止まらない</em>（他パートのような中間の休止がない版もある）。<em>始まる前に10問すべて</em>に目を通す。"},
+  {l:"構成の予測",b:"講義は<em>導入 → 論点1 → 論点2 → まとめ</em>の順。設問も<em>その順</em>に並ぶ。今どの設問の付近かを常に把握する。"},
+  {l:"標識語",b:"<code>Let's turn to …</code> <code>The second point I want to make is …</code> <code>Interestingly, …</code> <code>What's crucial here is …</code> → <em>直後に答えが来る</em>合図。"},
+  {l:"逃したとき",kekka:true,b:"<em>1問捨てて次に行く</em>。1問を追いかけると3問落とす。空欄には最後に<em>何か書く</em>（無記入は0点確定）。"},
+  {l:"語彙",b:"Part 4 はアカデミックな話題（環境・歴史・社会科学）。<em>語彙タブの A ランク</em>がそのまま効く。"},
+  {l:"訓練",b:"TED や大学の公開講義を <em>1.0倍で1回 → スクリプトで確認 → もう1回</em>。ディクテーションは週2回、5分で十分。"}
+ ]},
+{id:"R-7",theme:"Multiple Choice（読・聴 共通）",tag:"選択肢の消し方",
+ setrei:"選択肢が4つ（A〜D）。<b>本文にある語を含む選択肢</b>が正解とは限らない。",
+ toi:"多肢選択で選択肢をどう切るか。",
+ ans:[
+  {l:"手順",b:"①設問だけ読む（選択肢は<em>まだ読まない</em>）→ ②本文の該当箇所を読み、<em>自分の答えを作る</em> → ③その答えに最も近い選択肢を選ぶ。"},
+  {l:"なぜ選択肢を後にするか",b:"先に読むと、<em>本文にあった語</em>を含む選択肢に引っ張られる。誤答選択肢は<em>わざと本文の語を使って</em>作られている。"},
+  {l:"典型的な誤答",b:"①<em>本文に書いてある</em>が<em>設問に答えていない</em> ②<em>言いすぎ</em>（always / all / never）③<em>部分的に正しい</em>が一部が違う。"},
+  {l:"複数選択",kekka:true,b:"<code>Choose TWO letters</code> の形式では、<em>2つ選ばないと0点</em>（部分点なし）。指示の数を必ず確認。"},
+  {l:"Listening の場合",b:"選択肢は<em>話される順に並ばない</em>。3つとも話題に出て、<em>1つだけが設問に答えている</em>という作りが多い。"}
+ ]}
+];
+
+/* ===== 要注意チェック ===== */
+var CHECK_ALL=[
+{id:"C-1",rank:"A",title:"冠詞（a / the / 無冠詞）",art:"Grammatical Accuracy｜日本語話者の最頻出ミス",pillars:[
+  {l:"初出と既出",seg:[{t:"I saw "},{b:"a"},{t:" dog. "},{b:"The"},{t:" dog was barking.　初出＝a、既出＝the。"}]},
+  {l:"総称",seg:[{t:"○ "},{b:"Computers have changed"},{t:" our lives.（複数無冠詞）／○ "},{b:"The computer has changed"},{t:" …（the＋単数も可）／×Computer has changed"}]},
+  {l:"抽象名詞",seg:[{t:"○ "},{b:"Education is important."},{t:"（無冠詞）／×The education is important.　※一般論としての抽象名詞に the は付けない。"}]},
+  {l:"限定されたら the",seg:[{t:"○ "},{b:"the education system in Japan"},{t:"　※後ろから限定されると the が付く。"}]},
+  {l:"the が要る型",seg:[{b:"the number of"},{t:" ／ "},{b:"the proportion of"},{t:" ／ "},{b:"the environment"},{t:" ／ "},{b:"the government"},{t:" ／ "},{b:"the elderly"}]}
+]},
+{id:"C-2",rank:"A",title:"不可算名詞",art:"Grammatical Accuracy｜Writing で必ず出る",pillars:[
+  {l:"複数形にしない語",seg:[{b:"information / advice / research / knowledge / equipment / furniture / evidence"},{t:"　※×informations, ×researches"}]},
+  {l:"数えるとき",seg:[{t:"○ "},{b:"a piece of information"},{t:" ／ "},{b:"two pieces of advice"},{t:" ／ "},{b:"a great deal of research"}]},
+  {l:"どちらもある語",seg:[{b:"experience"},{t:"（経験一般＝不可算／個別の体験＝a good experience）／"},{b:"time"},{t:"（時間＝不可算／回数＝three times）"}]},
+  {l:"数量詞",seg:[{t:"可算 → "},{b:"many / a number of / few"},{t:"　不可算 → "},{b:"much / a great deal of / little"},{t:"　両方 → "},{b:"a lot of / plenty of"}]},
+  {l:"動詞の一致",seg:[{t:"○ "},{b:"This information is"},{t:" useful.（単数扱い）／×These informations are"}]}
+]},
+{id:"C-3",rank:"A",title:"almost / most の混同",art:"Lexical Resource｜減点直結",pillars:[
+  {l:"誤り",seg:[{t:"×"},{b:"Almost people"},{t:" think so.　※almost は<b>副詞</b>なので名詞を直接修飾できない。"}]},
+  {l:"正しい形①",seg:[{t:"○ "},{b:"Most people"},{t:" think so.（most＋複数名詞、the は不要）"}]},
+  {l:"正しい形②",seg:[{t:"○ "},{b:"Almost all people"},{t:" think so. ／ ○ "},{b:"Almost everyone"},{t:" thinks so."}]},
+  {l:"most of の形",seg:[{t:"○ "},{b:"Most of the students"},{t:" in my class（限定されているとき of the が要る）／×Most of students"}]},
+  {l:"almost の正用法",seg:[{t:"○ It's "},{b:"almost impossible"},{t:" ／ ○ The figure "},{b:"almost doubled"},{t:"（形容詞・動詞を修飾）"}]}
+]},
+{id:"C-4",rank:"A",title:"「〜が増えている」の主語",art:"Task 1 で毎回出る",pillars:[
+  {l:"誤り",seg:[{t:"×"},{b:"Tourists are increasing."},{t:"　※観光客自身が「大きくなる」意味になってしまう。"}]},
+  {l:"正しい形",seg:[{t:"○ "},{b:"The number of tourists is increasing."},{t:"　※主語は the number（単数）なので "},{b:"is"},{t:"。"}]},
+  {l:"割合のとき",seg:[{t:"○ "},{b:"The proportion of tourists has risen"},{t:" ／ ○ "},{b:"The percentage of … increased"}]},
+  {l:"a number of との違い",seg:[{b:"The number of"},{t:" students is …（数は〜だ・単数）／"},{b:"A number of"},{t:" students are …（多くの学生が・複数）"}]},
+  {l:"名詞で言い換え",seg:[{t:"○ There has been "},{b:"a steady increase in"},{t:" the number of tourists.　※動詞型と名詞型を両方使えると LR が上がる。"}]}
+]},
+{id:"C-5",rank:"A",title:"動詞の語法（前置詞の有無）",art:"Grammatical Accuracy",pillars:[
+  {l:"他動詞（前置詞不要）",seg:[{t:"×discuss about → ○ "},{b:"discuss the issue"},{t:" ／ ×mention about → ○ "},{b:"mention it"},{t:" ／ ×marry with → ○ "},{b:"marry someone"}]},
+  {l:"自動詞（前置詞必要）",seg:[{t:"×I graduated high school → ○ "},{b:"graduated from"},{t:" ／ ○ "},{b:"apply for"},{t:" a course ／ ○ "},{b:"consist of"}]},
+  {l:"be動詞と重ねない",seg:[{t:"×I'm agree → ○ "},{b:"I agree"},{t:" ／ ×I'm interesting → ○ "},{b:"I'm interested in"}]},
+  {l:"使役・許可",seg:[{t:"○ "},{b:"allow people to use"},{t:" ／ ○ "},{b:"make people work"},{t:"（to なし）／ ○ "},{b:"enable students to learn"}]},
+  {l:"提案・要求",seg:[{t:"○ "},{b:"suggest that the government (should) introduce"},{t:"　※×suggest to do は不可。"}]}
+]},
+{id:"C-6",rank:"A",title:"口語表現をアカデミックに上げる",art:"Lexical Resource｜Writing のみ",pillars:[
+  {l:"程度",seg:[{t:"×very big → ○ "},{b:"substantial / considerable"},{t:" ／ ×very small → ○ "},{b:"marginal / negligible"}]},
+  {l:"良い・悪い",seg:[{t:"×good → ○ "},{b:"beneficial / advantageous"},{t:" ／ ×bad → ○ "},{b:"detrimental / harmful"}]},
+  {l:"漠然語",seg:[{t:"×things / stuff → ○ "},{b:"factors / aspects / issues"},{t:" ／ ×a lot of → ○ "},{b:"a significant proportion of"}]},
+  {l:"避ける記号・略語",seg:[{t:"×"},{b:"etc. / and so on / e.g."},{t:" ／ ×短縮形 "},{b:"don't, it's"},{t:"（Writing では do not, it is）"}]},
+  {l:"人称",seg:[{t:"Task 2 では "},{b:"I"},{t:" は<b>意見表明のときのみ</b>。×"},{b:"you"},{t:" で読者に呼びかけない（→ people / one）。Task 1 では I を一切使わない。"}]}
+]},
+{id:"C-7",rank:"A",title:"バンドスコアの計算",art:"制度｜目標設定に直結",pillars:[
+  {l:"範囲",seg:[{t:"各セクション "},{b:"0〜9"},{t:" を "},{b:"0.5"},{t:" 刻みで評価。Overall はその "},{b:"平均"},{t:"。"}]},
+  {l:"端数処理",seg:[{t:"平均の端数は "},{b:".25 → 上の .5 に切り上げ"},{t:"、"},{b:".75 → 上の整数に切り上げ"},{t:"。それ以外は切り捨て。"}]},
+  {l:"計算例①",seg:[{t:"6.5 / 6.5 / 5.0 / 7.0 → 平均 6.25 → Overall "},{b:"6.5"}]},
+  {l:"計算例②",seg:[{t:"6.5 / 6.0 / 6.0 / 6.0 → 平均 6.125 → Overall "},{b:"6.0"},{t:"　※あと0.5でも上がれば 6.5 になる位置。"}]},
+  {l:"戦略",seg:[{t:"伸ばしやすい順は一般に "},{b:"Reading → Listening → Writing → Speaking"},{t:"。<b>最も低い1科目を上げる</b>のが Overall を動かす最短路。"}]}
+]},
+{id:"C-8",rank:"A",title:"目標スコアの目安（海外大学 正規進学）",art:"制度｜必ず大学の公式ページで確認",pillars:[
+  {l:"英国（一般）",seg:[{t:"学部課程で Overall "},{b:"6.0〜6.5"},{t:"、各技能 "},{b:"5.5〜6.0"},{t:" 以上を求める大学が多い。"}]},
+  {l:"英国（難関）",seg:[{t:"上位大学・人文社会系は Overall "},{b:"6.5〜7.0"},{t:"、各技能 "},{b:"6.0〜6.5"},{t:" 以上。医・法はさらに高いことがある。"}]},
+  {l:"豪州",seg:[{t:"学部課程で Overall "},{b:"6.5"},{t:"、各技能 "},{b:"6.0"},{t:" 以上が一般的。"}]},
+  {l:"ファウンデーション",seg:[{t:"進学準備課程（Foundation / Pathway）は Overall "},{b:"5.0〜5.5"},{t:" 程度。高卒後すぐの直接進学が届かない場合の選択肢。"}]},
+  {l:"注意",seg:[{t:"英国の学位課程は通常 "},{b:"IELTS Academic"},{t:" で足りるが、学位未満の課程などでは "},{b:"IELTS for UKVI (SELT)"},{t:" が必要な場合がある。"},{b:"出願先ごとに必ず確認"},{t:"すること。"}]}
+]},
+{id:"C-9",rank:"B",title:"受験の実務（有効期限・再受験）",art:"制度｜出願スケジュールに直結",pillars:[
+  {l:"有効期間",seg:[{t:"スコアは通常 "},{b:"2年間"},{t:" 有効。高2の早期に取りすぎると<b>出願時に期限切れ</b>になりうる。"}]},
+  {l:"受験回数",seg:[{t:"回数制限は "},{b:"なし"},{t:"。ただし対策なしの連続受験は費用と時間の浪費。"}]},
+  {l:"1技能のみ再受験",seg:[{b:"One Skill Retake"},{t:"（1技能だけ再受験する制度）が利用できる会場がある。適用条件・受験期限・提出先の受理可否は "},{b:"出願先大学が認めるか"},{t:" を必ず確認。"}]},
+  {l:"受験方式",seg:[{b:"ペーパー"},{t:"と"},{b:"コンピューター"},{t:"を選べる。コンピューター版は結果が早い（数日）。Speaking はどちらも "},{b:"試験官と対面（または対面式ビデオ）"},{t:"。"}]},
+  {l:"逆算",seg:[{t:"英国 UCAS の主要締切は例年 "},{b:"1月中旬"},{t:"。<b>高3の夏</b>に本番を置き、足りなければ<b>秋</b>に再受験、というのが安全な配置。"}]}
+]},
+{id:"C-10",rank:"B",title:"Writing の語数と時間",art:"Task Response｜機械的な失点",pillars:[
+  {l:"最低語数",seg:[{t:"Task 1 は "},{b:"150語"},{t:"、Task 2 は "},{b:"250語"},{t:"。下回ると "},{b:"減点"},{t:"。"}]},
+  {l:"配点",seg:[{t:"Task 2 は Task 1 の "},{b:"2倍"},{t:" の重み。時間が足りないなら "},{b:"Task 2 を先に"},{t:" 書く。"}]},
+  {l:"時間",seg:[{t:"合計 "},{b:"60分"},{t:"。Task 1 に "},{b:"20分"},{t:"、Task 2 に "},{b:"40分"},{t:"。Task 1 で25分を超えたら切り上げる。"}]},
+  {l:"書きすぎ",seg:[{t:"上限はないが、350語を超えると "},{b:"文法ミスが増えて逆効果"},{t:"。狙いは Task 2 で "},{b:"260〜290語"},{t:"。"}]},
+  {l:"やってはいけない",seg:[{t:"×設問文の"},{b:"丸写し"},{t:"（語数に数えられない）／×"},{b:"箇条書き"},{t:"／×同じ段落の繰り返し"}]}
+]},
+{id:"C-11",rank:"B",title:"綴りの頻出ミス",art:"Reading・Listening は綴りミス＝不正解",pillars:[
+  {l:"英式綴り",seg:[{b:"organisation / realise / analyse"},{t:"（英）＝ organization / realize / analyze（米）。"},{b:"どちらでも可"},{t:"だが<b>一つの答案で混ぜない</b>。"}]},
+  {l:"英式のみ注意",seg:[{b:"colour / behaviour / favourite"},{t:" ／ "},{b:"centre / theatre"},{t:" ／ "},{b:"programme"},{t:"（番組・計画）／"},{b:"practise"},{t:"（動詞）"}]},
+  {l:"間違えやすい語",seg:[{b:"environment"},{t:" ／ "},{b:"government"},{t:" ／ "},{b:"necessary"},{t:" ／ "},{b:"accommodation"},{t:" ／ "},{b:"development"}]},
+  {l:"似た語",seg:[{b:"affect"},{t:"（動詞：影響する）⇔ "},{b:"effect"},{t:"（名詞：影響）／"},{b:"advice"},{t:"（名詞）⇔ "},{b:"advise"},{t:"（動詞）"}]},
+  {l:"Listening の注意",seg:[{t:"聞き取れていても綴りを誤れば "},{b:"不正解"},{t:"。転記時間の10分は "},{b:"綴りと単複の確認"},{t:" に使う。"}]}
+]},
+{id:"C-12",rank:"B",title:"日々の学習配分（高2からの1年）",art:"学習計画｜毎日の土台",pillars:[
+  {l:"毎日",seg:[{t:"語彙 "},{b:"15分"},{t:"（このドリルの語彙タブ）＋ Listening "},{b:"20分"},{t:"（1.0倍→スクリプト確認）"}]},
+  {l:"週2回",seg:[{t:"Reading の "},{b:"1パッセージ20分"},{t:" 通し演習（時間を必ず計る）"}]},
+  {l:"週1回",seg:[{t:"Writing Task 2 を "},{b:"40分"},{t:" で1本。書きっぱなしにせず "},{b:"添削"},{t:" を受ける。自己採点だけでは Band 6 の壁を越えにくい。"}]},
+  {l:"週2〜3回",seg:[{t:"Speaking を "},{b:"録音"},{t:"（Part 2 のカード1枚）。聞き返して "},{b:"止まった箇所と繰り返した語"},{t:" だけメモ。"}]},
+  {l:"3か月ごと",seg:[{t:"本番形式で "},{b:"通し模試"},{t:"。全4技能を1日で。伸びの確認と、<b>最も低い技能</b>の特定に使う。"}]}
+]},
+{id:"C-13",rank:"C",title:"Speaking で避ける癖",art:"Fluency・Pronunciation",pillars:[
+  {l:"暗記の露見",seg:[{t:"暗記した文は"},{b:"速度とリズムが不自然"},{t:"になり、試験官に分かる。準備するのは "},{b:"ネタと語彙"},{t:" であって文章ではない。"}]},
+  {l:"難語の誤用",seg:[{t:"意味の合わない難語を1語入れるより、"},{b:"平易な語を正しく"},{t:" 使うほうが Lexical Resource は高い。"}]},
+  {l:"語尾",seg:[{t:"複数形の "},{b:"-s"},{t:" と過去形の "},{b:"-ed"},{t:" を落とさない。発音の問題ではなく "},{b:"文法点"},{t:" として引かれる。"}]},
+  {l:"沈黙",seg:[{t:"5秒以上の沈黙は Fluency に直撃。"},{b:"Let me think"},{t:" などで<b>英語のまま</b>間をつなぐ。"}]},
+  {l:"訛り",seg:[{t:"日本語訛りは "},{b:"減点されない"},{t:"。評価されるのは "},{b:"強勢・リズム・聞き取りやすさ"},{t:"。"}]}
+]},
+{id:"C-14",rank:"C",title:"Writing の添削で見るべき順序",art:"独学の落とし穴",pillars:[
+  {l:"1番目",seg:[{t:"設問の"},{b:"すべての問い"},{t:"に答えているか（Task Response）。ここが崩れていると他をいくら直しても上がらない。"}]},
+  {l:"2番目",seg:[{t:"段落の"},{b:"topic sentence"},{t:"だけを抜き出して、それだけで論旨が通るか（Coherence）。"}]},
+  {l:"3番目",seg:[{t:"同じ語を"},{b:"3回以上"},{t:"使っていないか（Lexical Resource）。"}]},
+  {l:"4番目",seg:[{t:"複文（because / although / which）が"},{b:"各段落に1つ以上"},{t:"あるか（Grammatical Range）。"}]},
+  {l:"最後",seg:[{t:"冠詞・三単現・単複。"},{b:"ここから直し始めない"},{t:"のがコツ。細部を直しても Band は動かない。"}]}
+]}
+];
+
+/* ===== 巡回ロジック ===== */
+var N_VOCAB=4, N_WRITE=3, N_T1=1, N_SPEAK=3, N_RL=3;
+var EXAM=new Date(2027,7,7);
+var START=Date.UTC(2026,7,6)/86400000;
+function ordToday(){var n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000);}
+function win(arr,off,n){var L=arr.length,o=[];for(var i=0;i<Math.min(n,L);i++)o.push(arr[((off+i)%L+L)%L]);return o;}
+var ORD=ordToday();
+/* Day 1 が各リストの先頭から始まるよう START を基準にする */
+function offOf(arr){return (((ORD-START)%arr.length)+arr.length)%arr.length;}
+var DAY_IDX=Math.floor(ORD-START)+1;
+var CYCLE=Math.floor((ORD-START)/VOCAB_ALL.length)+1;
+var todayVocab=win(VOCAB_ALL, offOf(VOCAB_ALL), N_VOCAB);
+var todayWrite=win(WRITE_ALL, offOf(WRITE_ALL), N_WRITE);
+var todayT1   =win(T1Q_ALL,   offOf(T1Q_ALL),   N_T1);
+var todaySpeak=win(SPEAK_ALL, offOf(SPEAK_ALL), N_SPEAK);
+var todayRL   =win(RL_ALL,    offOf(RL_ALL),    N_RL);
+
+/* ===== カウントダウン & ヘッダ ===== */
+(function(){
+  var today=new Date();today.setHours(0,0,0,0);
+  var diff=Math.round((EXAM-today)/86400000);
+  document.getElementById('days').textContent=diff>0?diff:0;
+  document.getElementById('examdate').textContent="2027年8月7日(土) 目標受験日｜目標 Overall 6.5";
+  document.getElementById('setlabel').textContent=(DAY_IDX>0?("Day "+DAY_IDX+"・第"+CYCLE+"巡"):"");
+  var f=todayVocab[0];
+  document.getElementById('focus').innerHTML=
+    '本日の重点 → <b>'+f.title+'</b>（'+f.art+'）<br>'+
+    '<span class="rng">語彙：'+todayVocab.map(function(p){return p.title;}).join('／')+'</span><br>'+
+    '<span class="rng">Writing：'+todayWrite.map(function(p){return p.title;}).join('／')+'</span><br>'+
+    '<span class="rng">Speaking：'+todaySpeak.map(function(p){return p.theme;}).join('／')+'</span>';
+})();
+
+/* ===== 穴埋めカード ===== */
+function buildCard(d){
+  var card=document.createElement('article');card.className="card";
+  var top=document.createElement('div');top.className="card-top";
+  top.innerHTML='<span class="card-id">'+d.id+'</span><h2 class="card-title">'+d.title+'</h2>';
+  card.appendChild(top);
+  var art=document.createElement('div');art.className="card-art";
+  art.innerHTML=d.art+(d.hot?'<span class="hot">最頻出</span>':'');
+  card.appendChild(art);
+  d.pillars.forEach(function(p){
+    var row=document.createElement('div');row.className="pillar";
+    var lab=document.createElement('span');lab.className="p-label";lab.textContent=p.l;
+    var body=document.createElement('div');body.className="p-body";
+    p.seg.forEach(function(s){
+      if(s.t!==undefined){
+        var span=document.createElement('span');span.innerHTML=s.t;body.appendChild(span);
+      }else{
+        var btn=document.createElement('button');btn.className="blank";btn.type="button";
+        btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','穴埋め。押して答えを表示');
+        var ink=document.createElement('span');ink.className="ink";ink.textContent=s.b;btn.appendChild(ink);
+        btn.addEventListener('click',function(){
+          btn.setAttribute('aria-pressed',btn.getAttribute('aria-pressed')==='true'?'false':'true');
+        });
+        body.appendChild(btn);
+      }
+    });
+    row.appendChild(lab);row.appendChild(body);card.appendChild(row);
+  });
+  return card;
+}
+function renderCards(container, src, filter){
+  container.innerHTML="";
+  var ranks=filter==="all"?["A","B","C"]:[filter];
+  ranks.forEach(function(r){
+    var items=src.filter(function(d){return d.rank===r;});
+    if(!items.length)return;
+    var head=document.createElement('div');head.className="rank-head";
+    head.innerHTML='<span class="rank-badge rank-'+r+'">'+RANK_LABEL[r]+'</span><span class="rank-note">'+RANK_NOTE[r]+'</span>';
+    container.appendChild(head);
+    items.forEach(function(d){container.appendChild(buildCard(d));});
+  });
+}
+function syncReveal(btn, listSel){
+  var blanks=document.querySelectorAll(listSel+' .blank');
+  if(!blanks.length){btn.setAttribute('aria-pressed','false');btn.textContent='答えを全表示';return;}
+  var allOpen=Array.prototype.every.call(blanks,function(b){return b.getAttribute('aria-pressed')==='true';});
+  btn.setAttribute('aria-pressed',allOpen?'true':'false');
+  btn.textContent=allOpen?'答えを隠す':'答えを全表示';
+}
+function bindReveal(btn, listSel, listEl){
+  btn.addEventListener('click',function(){
+    var next=btn.getAttribute('aria-pressed')==='true'?'false':'true';
+    document.querySelectorAll(listSel+' .blank').forEach(function(bl){bl.setAttribute('aria-pressed',next);});
+    syncReveal(btn,listSel);
+  });
+  listEl.addEventListener('click',function(){syncReveal(btn,listSel);});
+}
+function bindScope(btn, getState, setState, render){
+  btn.addEventListener('click',function(){
+    var next=!getState();setState(next);
+    btn.setAttribute('aria-pressed',next?'true':'false');
+    btn.textContent=next?'本日の範囲に戻す':'全範囲を表示';
+    render();
+  });
+}
+
+/* ===== 語彙タブ ===== */
+var scopeVocabAll=false, currentRank="all";
+var vocabList=document.getElementById('vocab-list');
+var revealBtn=document.getElementById('revealAll');
+function renderVocab(){renderCards(vocabList, scopeVocabAll?VOCAB_ALL:todayVocab, currentRank); syncReveal(revealBtn,'#vocab-list');}
+var segBtns=document.querySelectorAll('#view-vocab .seg button');
+segBtns.forEach(function(b){b.addEventListener('click',function(){
+  segBtns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+  b.setAttribute('aria-pressed','true');currentRank=b.dataset.rank;renderVocab();
+});});
+bindScope(document.getElementById('scopeVocab'),
+  function(){return scopeVocabAll;}, function(v){scopeVocabAll=v;}, renderVocab);
+bindReveal(revealBtn,'#vocab-list',vocabList);
+
+/* ===== Writing 型の柱 ===== */
+var scopeWriteAll=false;
+var writeList=document.getElementById('write-list');
+var revealBtnW=document.getElementById('revealAllW');
+function renderWrite(){renderCards(writeList, scopeWriteAll?WRITE_ALL:todayWrite, "all"); syncReveal(revealBtnW,'#write-list');}
+bindScope(document.getElementById('scopeWrite'),
+  function(){return scopeWriteAll;}, function(v){scopeWriteAll=v;}, renderWrite);
+bindReveal(revealBtnW,'#write-list',writeList);
+
+/* ===== 演習カード（Task 1 / Speaking / Reading・Listening 共通） ===== */
+function buildCaseCard(c, syncFn){
+  var card=document.createElement('article');card.className="card";
+  var top=document.createElement('div');top.className="case-top";
+  top.innerHTML='<span class="case-id'+(c.hot?' hot':'')+'">'+c.id+'</span><h3 class="case-theme">'+c.theme+'</h3><span class="case-tag">'+c.tag+'</span>';
+  card.appendChild(top);
+  var s=document.createElement('p');s.className="setrei";s.innerHTML=c.setrei;card.appendChild(s);
+  if(c.fig){var fg=document.createElement('div');fg.className="fig";fg.style.cssText="margin:8px 0 12px;text-align:center;overflow-x:auto;";fg.innerHTML=c.fig;card.appendChild(fg);}
+  var t=document.createElement('p');t.className="toi";t.innerHTML="問　"+c.toi;card.appendChild(t);
+  var btn=document.createElement('button');btn.className="reveal-btn";btn.type="button";btn.textContent="解答の柱を開く";
+  var ans=document.createElement('div');ans.className="answer";
+  var inner='<h4>解答の柱</h4>';
+  c.ans.forEach(function(a){inner+='<div class="ans-row"><span class="ans-label'+(a.kekka?' kekka':'')+'">'+a.l+'</span><span class="ans-body">'+a.b+'</span></div>';});
+  ans.innerHTML=inner;
+  btn.addEventListener('click',function(){var open=ans.classList.toggle('open');btn.textContent=open?'解答を閉じる':'解答の柱を開く';syncFn();});
+  card.appendChild(btn);card.appendChild(ans);
+  return card;
+}
+function syncOpenGeneric(listSel, btn){
+  var ansList=document.querySelectorAll(listSel+' .answer');if(!ansList.length)return;
+  var allOpen=Array.prototype.every.call(ansList,function(a){return a.classList.contains('open');});
+  btn.setAttribute('aria-pressed',allOpen?'true':'false');
+  btn.textContent=allOpen?'解答を全て隠す':'解答を全表示';
+}
+function bindOpenAll(btn, listSel){
+  btn.addEventListener('click',function(){
+    var next=!(btn.getAttribute('aria-pressed')==='true');
+    btn.setAttribute('aria-pressed',next?'true':'false');
+    btn.textContent=next?'解答を全て隠す':'解答を全表示';
+    document.querySelectorAll(listSel+' .answer').forEach(function(a){a.classList.toggle('open',next);});
+    document.querySelectorAll(listSel+' .reveal-btn').forEach(function(b){b.textContent=next?'解答を閉じる':'解答の柱を開く';});
+  });
+}
+function setupCaseTab(cfg){
+  var all=false;
+  var listEl=document.getElementById(cfg.listId);
+  var openBtn=document.getElementById(cfg.openId);
+  function sync(){syncOpenGeneric('#'+cfg.listId,openBtn);}
+  function render(){
+    listEl.innerHTML="";
+    (all?cfg.src:cfg.today).forEach(function(c){listEl.appendChild(buildCaseCard(c,sync));});
+    sync();
+  }
+  bindScope(document.getElementById(cfg.scopeId),
+    function(){return all;}, function(v){all=v;}, render);
+  bindOpenAll(openBtn,'#'+cfg.listId);
+  return render;
+}
+var renderT1   =setupCaseTab({listId:'t1-list',    openId:'openAllT1', scopeId:'scopeT1',    src:T1Q_ALL,   today:todayT1});
+var renderSpeak=setupCaseTab({listId:'speak-list', openId:'openAllS',  scopeId:'scopeSpeak', src:SPEAK_ALL, today:todaySpeak});
+var renderRL   =setupCaseTab({listId:'rl-list',    openId:'openAllR',  scopeId:'scopeRL',    src:RL_ALL,    today:todayRL});
+
+/* ===== 要注意チェック（日付で巡回せず常に全件） ===== */
+var checkList=document.getElementById('check-list');
+var revealBtnC=document.getElementById('revealAllC');
+function renderCheck(){
+  renderCards(checkList, CHECK_ALL, "all");
+  syncReveal(revealBtnC,'#check-list');
+}
+bindReveal(revealBtnC,'#check-list',checkList);
+
+/* ===== タブ切替 ===== */
+var VIEWS=['vocab','write','speak','rl','check'];
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(tb){
+  tb.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+    tb.setAttribute('aria-selected','true');
+    var v=tb.dataset.view;
+    VIEWS.forEach(function(name){document.getElementById('view-'+name).hidden=(name!==v);});
+    window.scrollTo({top:0,behavior:'auto'});
+  });
+});
+
+renderVocab();
+renderT1();
+renderWrite();
+renderSpeak();
+renderRL();
+renderCheck();
+</script>
+</body>
+</html>
